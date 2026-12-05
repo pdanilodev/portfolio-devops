@@ -10,7 +10,7 @@
     "lint:css": "stylelint \"assets/css/**/*.css\"",
     "lint:js": "eslint assets/js",
     "build:cases": "node scripts/build-cases.mjs",
-    "check:cases": "node scripts/build-cases.mjs && git diff --exit-code -- projects/"
+    "check:cases": "node scripts/build-cases.mjs && git diff --exit-code -- projects/ index.html"
   },
   "devDependencies": {
     "@eslint/js": "^9.17.0",

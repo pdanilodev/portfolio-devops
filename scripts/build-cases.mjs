@@ -2,10 +2,20 @@
 // Gera uma página estática por projeto (projects/<slug>.html) a partir de assets/data/projects.json.
 // Uso: npm run build:cases   ·   O CI falha se os arquivos gerados estiverem desatualizados.
 import { readFile, writeFile, mkdir, readdir, rm } from "node:fs/promises";
+import { createHash } from "node:crypto";
 
 const root = new URL("../", import.meta.url);
 const projects = JSON.parse(await readFile(new URL("assets/data/projects.json", root), "utf8"));
-const index = await readFile(new URL("index.html", root), "utf8");
+// Versão curta (hash) de cada CSS/JS, para o navegador baixar a versão nova a cada mudança.
+const ASSETS = ["assets/css/style.css", "assets/js/main.js", "assets/js/theme.js", "assets/js/case.js"];
+const ver = {};
+for (const a of ASSETS) ver[a] = createHash("sha256").update(await readFile(new URL(a, root))).digest("hex").slice(0, 8);
+const stamp = (html, prefix = "") =>
+  ASSETS.reduce((h, a) => h.replace(new RegExp(`(${prefix}${a.replace(/[.]/g, "\\.")})(\\?v=[0-9a-f]+)?"`, "g"), `$1?v=${ver[a]}"`), html);
+
+let index = await readFile(new URL("index.html", root), "utf8");
+index = stamp(index);
+await writeFile(new URL("index.html", root), index);
 const sprite = index.match(/<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" style="display:none"[\s\S]*?<\/svg>/)?.[0];
 if (!sprite) throw new Error("sprite de ícones não encontrado no index.html");
 
@@ -129,5 +139,5 @@ const outDir = new URL("projects/", root);
 await mkdir(outDir, { recursive: true });
 const keep = new Set(projects.map((p) => `${p.slug}.html`));
 for (const f of await readdir(outDir)) if (f.endsWith(".html") && !keep.has(f)) await rm(new URL(f, outDir));
-for (const [i, p] of projects.entries()) await writeFile(new URL(`${p.slug}.html`, outDir), page(p, i));
+for (const [i, p] of projects.entries()) await writeFile(new URL(`${p.slug}.html`, outDir), stamp(page(p, i), "\\.\\./"));
 console.log(`ok: ${projects.length} páginas de case geradas em projects/`);
