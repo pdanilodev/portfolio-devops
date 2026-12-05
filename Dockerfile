@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 # Imagem enxuta: só arquivos estáticos servidos pelo Nginx (multi-arch: amd64 e arm64/Raspberry Pi)
-FROM nginx:1.27-alpine
+FROM nginx:1.31-alpine
 
 LABEL org.opencontainers.image.title="pdanilodev-portfolio" \
       org.opencontainers.image.description="Portfólio de Pablo Danilo — DevOps & Cloud" \
