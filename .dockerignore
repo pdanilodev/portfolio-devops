@@ -8,3 +8,4 @@ eslint.config.js
 .htmlvalidate.json
 .stylelintrc.json
 .editorconfig
+vercel.json

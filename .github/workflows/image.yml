@@ -1,44 +1,24 @@
-name: Deploy
+name: Image
 
+# O site é publicado pela Vercel (integração Git). Este workflow publica a mesma
+# página como imagem Docker multi-arch, para rodar no Raspberry Pi / Kubernetes.
 on:
   push:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: read
+  packages: write
+
 concurrency:
-  group: deploy
-  cancel-in-progress: false
+  group: image
+  cancel-in-progress: true
 
 jobs:
-  pages:
-    name: GitHub Pages
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - uses: actions/checkout@v4
-      - name: Monta o pacote do site
-        run: |
-          mkdir -p _site
-          cp -r index.html 404.html favicon.svg robots.txt assets _site/
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
-      - id: deployment
-        uses: actions/deploy-pages@v4
-
   image:
-    name: Imagem Docker (GHCR, amd64 + arm64)
+    name: Build & push (GHCR, amd64 + arm64)
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      packages: write
     steps:
       - uses: actions/checkout@v4
       - uses: docker/setup-qemu-action@v3

@@ -206,7 +206,7 @@
       summary: "Este site também é um projeto DevOps: código aberto, sem frameworks, com pipeline de integração e deploy automáticos.",
       did: [
         "Front-end feito à mão em HTML, CSS e JavaScript puros, com tema claro/escuro e acessibilidade.",
-        "Pipeline no GitHub Actions que valida o código e publica a cada push na main.",
+        "Pipeline no GitHub Actions que valida o código e testa o container; deploy contínuo na Vercel a cada push.",
         "Dockerfile com Nginx para rodar o mesmo site no meu Raspberry Pi.",
       ],
       learned: ["CI/CD com GitHub Actions", "Imagens Docker enxutas", "Performance e acessibilidade"],

@@ -4,7 +4,7 @@ FROM nginx:1.27-alpine
 
 LABEL org.opencontainers.image.title="pdanilodev-portfolio" \
       org.opencontainers.image.description="Portfólio de Pablo Danilo — DevOps & Cloud" \
-      org.opencontainers.image.source="https://github.com/pdanilodev/portfolio" \
+      org.opencontainers.image.source="https://github.com/pdanilodev/portfolio-devops" \
       org.opencontainers.image.licenses="MIT"
 
 COPY deploy/nginx.conf /etc/nginx/conf.d/default.conf

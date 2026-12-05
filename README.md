@@ -6,8 +6,9 @@
 
 **Portfólio de Pablo Danilo: DevOps, Cloud & Segurança**
 
-[![CI](https://github.com/pdanilodev/portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/pdanilodev/portfolio/actions/workflows/ci.yml)
-[![Deploy](https://github.com/pdanilodev/portfolio/actions/workflows/deploy.yml/badge.svg)](https://github.com/pdanilodev/portfolio/actions/workflows/deploy.yml)
+[![CI](https://github.com/pdanilodev/portfolio-devops/actions/workflows/ci.yml/badge.svg)](https://github.com/pdanilodev/portfolio-devops/actions/workflows/ci.yml)
+[![Image](https://github.com/pdanilodev/portfolio-devops/actions/workflows/image.yml/badge.svg)](https://github.com/pdanilodev/portfolio-devops/actions/workflows/image.yml)
+![Vercel](https://img.shields.io/badge/deploy-Vercel-000?logo=vercel)
 ![HTML](https://img.shields.io/badge/HTML-puro-1F4FFF)
 ![Docker](https://img.shields.io/badge/docker-amd64%20%7C%20arm64-1F4FFF?logo=docker&logoColor=white)
 [![License: MIT](https://img.shields.io/badge/license-MIT-0A1A4A)](LICENSE)
@@ -28,7 +29,7 @@ O próprio site é tratado como um projeto de infraestrutura: tem lint, build de
 - **Zero frameworks e zero dependências em runtime.** Fontes e ícones são servidos localmente, sem chamadas a terceiros.
 - **Tema claro e escuro** com preferência salva, saudação por horário, tela de *boot* estilo terminal e animações que respeitam `prefers-reduced-motion`.
 - **Acessível:** HTML semântico, *skip link*, foco visível, `dialog` nativo e navegação por teclado.
-- **Pipeline de CI/CD** no GitHub Actions: lint de HTML/CSS/JS, build Docker com teste de fumaça, deploy no GitHub Pages e publicação da imagem multi-arquitetura no GHCR.
+- **Pipeline de CI/CD** no GitHub Actions: lint de HTML/CSS/JS, build Docker com teste de fumaça, deploy contínuo na Vercel e publicação da imagem multi-arquitetura no GHCR.
 - **Pronto para self-hosting:** imagem Nginx Alpine com cabeçalhos de segurança, gzip, cache e `/healthz`. Roda no Raspberry Pi (arm64) e no Kubernetes.
 
 ## Arquitetura do deploy
@@ -39,8 +40,9 @@ git push main
    ├─► CI ───────► lint (html-validate · stylelint · eslint)
    │                 └─► docker build ─► smoke test (/healthz, /, 404)
    │
-   └─► Deploy ───► GitHub Pages             (site estático)
-                 └─► GHCR amd64 + arm64       ghcr.io/pdanilodev/portfolio
+   ├─► Vercel ───► preview em cada PR · produção na main (headers de segurança via vercel.json)
+   │
+   └─► Image ────► GHCR amd64 + arm64       ghcr.io/pdanilodev/portfolio
                         └─► Raspberry Pi / k3s (docker compose ou kubectl)
 ```
 
@@ -80,9 +82,10 @@ npm run lint                 # html + css + js
 ├── deploy/
 │   ├── nginx.conf           # cabeçalhos de segurança, cache, /healthz
 │   └── k8s/portfolio.yaml   # Deployment + Service com probes
+├── vercel.json             # build estático, headers e cache na Vercel
 ├── Dockerfile
 ├── docker-compose.yml
-└── .github/workflows/       # ci.yml · deploy.yml
+└── .github/workflows/       # ci.yml · image.yml
 ```
 
 ## Contato
