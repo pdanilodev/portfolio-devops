@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Pablo Danilo · DevOps &amp; Cloud</title>
-  <meta name="description" content="Portfólio de Pablo Danilo — estudante de Ciência da Computação focado em infraestrutura, DevOps, cloud e segurança. AWS, Docker, Kubernetes, Linux e automação." />
+  <meta name="description" content="Pablo Danilo — DevOps Engineer Júnior na Central IT. OpenShift, Kubernetes, Linux e multi-cloud (Azure, AWS, GCP), com foco em segurança." />
   <meta name="author" content="Pablo Danilo" />
   <meta name="theme-color" content="#1F4FFF" />
 
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Pablo Danilo · DevOps &amp; Cloud" />
-  <meta property="og:description" content="Infraestrutura, containers, cloud e segurança. Veja meus projetos e vamos conversar." />
+  <meta property="og:description" content="DevOps Engineer Júnior: OpenShift, Linux e multi-cloud. Veja meus projetos e vamos conversar." />
   <meta property="og:image" content="assets/img/og.jpg" />
   <meta property="og:locale" content="pt_BR" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -20,15 +20,7 @@
   <link rel="preload" href="assets/fonts/geist-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="assets/css/style.css" />
 
-  <script>
-    // Aplica o tema salvo antes da pintura, para evitar "flash".
-    (function () {
-      try {
-        var t = localStorage.getItem("pd-theme");
-        if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
-      } catch (e) {}
-    })();
-  </script>
+  <script src="assets/js/theme.js"></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -113,13 +105,12 @@
           </h1>
 
           <p class="hero__lead reveal">
-            Estudante de <strong>Ciência da Computação</strong> focado em
-            <strong>infraestrutura</strong>, <strong>DevOps</strong> e <strong>cloud</strong>,
-            com o olhar voltado para <strong>segurança da informação</strong>.
+            <strong>DevOps Engineer Júnior</strong> na <strong>Central IT</strong>, operando a infraestrutura da
+            <strong>ATI</strong> com <strong>OpenShift</strong>, servidores Linux e ambiente <strong>multi-cloud</strong>.
           </p>
           <p class="hero__sub reveal">
-            Coloco aplicações no ar com AWS, Docker, Kubernetes e Linux, e automatizo o que der com Python e Bash.
-            Procuro um estágio onde eu possa construir, quebrar, consertar e aprender muito.
+            Também estudo Ciência da Computação e mantenho meu próprio home lab.
+            Meu foco é a interseção entre DevOps e segurança da informação.
           </p>
 
           <div class="hero__ctas reveal">
@@ -128,9 +119,9 @@
           </div>
 
           <ul class="hero__meta reveal">
-            <li><span class="dot dot--live" aria-hidden="true"></span> Aberto a estágio</li>
+            <li><span class="dot dot--live" aria-hidden="true"></span> DevOps Jr. @ Central IT</li>
             <li><svg class="ic"><use href="#i-pin"/></svg> Paulista, PE</li>
-            <li><svg class="ic"><use href="#i-shield"/></svg> Cloud · Containers · SecOps</li>
+            <li><svg class="ic"><use href="#i-shield"/></svg> OpenShift · Multi-cloud · SecOps</li>
           </ul>
         </div>
 
@@ -190,12 +181,14 @@
       <div class="container">
         <header class="section__head reveal">
           <p class="eyebrow">// 02 — projetos</p>
-          <h2 class="section__title" id="proj-title">Infra que eu <span class="hl">coloquei no ar</span></h2>
-          <p class="section__lead">Cada projeto com o problema, a arquitetura, o que eu fiz e o que vem a seguir.</p>
+          <h2 class="section__title" id="proj-title">Projetos que eu <span class="hl">coloquei no ar</span></h2>
+          <p class="section__lead">Cada um tem uma página com o desafio, a arquitetura, o que eu fiz e o que aprendi.</p>
         </header>
 
         <div class="projects__filters reveal" role="group" aria-label="Filtrar projetos" id="projFilters"></div>
         <div class="projects__grid" id="projGrid"></div>
+        <div class="projects__more"><button class="btn btn--ghost" type="button" id="projMore" hidden>Carregar mais projetos</button>
+          <a class="btn btn--ghost" href="https://github.com/pdanilodev" target="_blank" rel="noopener"><svg class="ic"><use href="#i-github"/></svg> Ver meu GitHub</a></div>
       </div>
     </section>
 
@@ -204,11 +197,40 @@
       <div class="container">
         <header class="section__head reveal">
           <p class="eyebrow">// 03 — experiência</p>
-          <h2 class="section__title" id="journey-title">Experiência <span class="hl">na prática</span></h2>
-          <p class="section__lead">Onde eu aprendi a operar infraestrutura de verdade: com usuário real, máquina real e problema real.</p>
+          <h2 class="section__title" id="journey-title">Experiência <span class="hl">em produção</span></h2>
+          <p class="section__lead">Infraestrutura de verdade: usuário real, servidor real e problema real.</p>
         </header>
 
         <div class="xp">
+          <article class="job job--current reveal">
+            <header class="job__head">
+              <div class="job__logo" aria-hidden="true"><svg class="ic"><use href="#i-stack"/></svg></div>
+              <div>
+                <p class="job__kind"><span class="tag tag--run">atual</span> emprego · alocado na ATI</p>
+                <h3>DevOps Engineer Júnior</h3>
+                <p class="job__org">Central IT · ATI — Agência Estadual de Tecnologia da Informação</p>
+              </div>
+            </header>
+            <div class="job__body job__body--split">
+              <div>
+                <p>Faço parte do time que sustenta a infraestrutura da ATI: um data center com servidores que atendem <b>mais de 128 órgãos públicos</b>. Aqui, disponibilidade significa serviço público funcionando.</p>
+                <ul class="job__list">
+                  <li><b>OpenShift:</b> cuido da plataforma OpenShift, acompanhando a saúde do cluster e dos workloads que rodam nele.</li>
+                  <li><b>Monitoramento:</b> acompanho servidores e serviços para identificar problemas antes que afetem os órgãos atendidos.</li>
+                  <li><b>Servidores:</b> administração de servidores Ubuntu Linux no data center.</li>
+                  <li><b>Multi-cloud:</b> atuo num ambiente que combina Azure, AWS e GCP.</li>
+                </ul>
+              </div>
+              <ul class="job__stats">
+                <li><b>128+</b><span>órgãos públicos atendidos</span></li>
+                <li><b>3</b><span>clouds: Azure, AWS e GCP</span></li>
+                <li><b>OpenShift</b><span>plataforma de containers</span></li>
+              </ul>
+            </div>
+            <div class="job__foot">
+              <ul class="chips"><li>OpenShift</li><li>Kubernetes</li><li>Ubuntu Linux</li><li>Azure</li><li>AWS</li><li>GCP</li><li>Monitoramento</li><li>Data center</li></ul>
+            </div>
+          </article>
           <article class="job reveal">
             <header class="job__head">
               <div class="job__logo" aria-hidden="true"><svg class="ic"><use href="#i-terminal"/></svg></div>
@@ -271,9 +293,9 @@
             <li class="stage stage--pending reveal">
               <div class="stage__status"><span class="pending" aria-hidden="true"></span></div>
               <div class="stage__card stage__card--cta">
-                <p class="stage__job">job: <b>proximo-estagio</b> <span class="tag">aguardando aprovação</span></p>
-                <h3>Estágio em DevOps / Cloud / SecOps</h3>
-                <a class="btn btn--primary btn--sm" href="#contato">Aprovar deploy <svg class="ic"><use href="#i-arrow"/></svg></a>
+                <p class="stage__job">job: <b>proximo-nivel</b> <span class="tag">planejado</span></p>
+                <h3>Especialização em DevSecOps</h3>
+                <a class="btn btn--primary btn--sm" href="#contato">Vamos conversar <svg class="ic"><use href="#i-arrow"/></svg></a>
               </div>
             </li>
           </ol>
@@ -317,9 +339,9 @@
         </header>
 
         <div class="about__text reveal">
-          <p>Sou de <b>Paulista, Pernambuco</b>, e comecei mexendo com infraestrutura de verdade no estágio na Prefeitura, configurando máquinas e resolvendo problemas em laboratório. Foi ali que entendi que gosto mesmo é do que fica <em>por baixo</em> das aplicações.</p>
-          <p>Hoje estudo <b>Ciência da Computação</b> e pratico em casa: tenho um <b>Raspberry Pi 4</b> rodando como servidor pessoal, faço deploy na <b>AWS</b> e brinco de orquestrar containers com <b>Kubernetes</b>.</p>
-          <p>Meu objetivo é atuar na interseção entre <b>DevOps e segurança da informação</b>, aprofundando em compliance de TI, PCI DSS e observabilidade. Levo disciplina e organização a sério: processo documentado é processo que não quebra.</p>
+          <p>Sou de <b>Paulista, Pernambuco</b>, e hoje trabalho como <b>DevOps Engineer Júnior na Central IT</b>, alocado na ATI. Meu dia a dia é OpenShift, servidores Ubuntu, monitoramento e um ambiente multi-cloud com Azure, AWS e GCP.</p>
+          <p>Comecei no suporte de infraestrutura num estágio na Prefeitura do Paulista e foi ali que entendi que gosto mesmo é do que fica <em>por baixo</em> das aplicações. Fora do trabalho, estudo <b>Ciência da Computação</b> e mantenho um <b>Raspberry Pi 4</b> como servidor pessoal.</p>
+          <p>Meu objetivo é crescer na interseção entre <b>DevOps e segurança da informação</b>, aprofundando em compliance de TI, PCI DSS e observabilidade. Levo disciplina e organização a sério: processo documentado é processo que não quebra.</p>
         </div>
 
         <aside class="term reveal" aria-label="Resumo em formato de configuração">
@@ -333,13 +355,16 @@
   <span class="k">name</span>: <span class="s">pablo-danilo</span>
   <span class="k">location</span>: <span class="s">paulista-pe</span>
 <span class="k">spec</span>:
-  <span class="k">role</span>: <span class="s">devops-jr</span>
+  <span class="k">role</span>: <span class="s">devops-engineer-jr</span>
+  <span class="k">company</span>: <span class="s">central-it</span>
+  <span class="k">platform</span>: [<span class="s">openshift</span>, <span class="s">ubuntu</span>]
+  <span class="k">clouds</span>: [<span class="s">azure</span>, <span class="s">aws</span>, <span class="s">gcp</span>]
   <span class="k">focus</span>: [<span class="s">cloud</span>, <span class="s">containers</span>, <span class="s">secops</span>]
   <span class="k">languages</span>:
     <span class="k">pt-BR</span>: <span class="s">nativo</span>
     <span class="k">en</span>: <span class="s">B2</span>
   <span class="k">learning</span>: [<span class="s">grafana</span>, <span class="s">elastic</span>, <span class="s">pci-dss</span>]
-  <span class="k">openToWork</span>: <span class="b">true</span></code></pre>
+  <span class="k">openToConnect</span>: <span class="b">true</span></code></pre>
         </aside>
       </div>
     </section>
@@ -351,7 +376,7 @@
           <div class="contact__copy">
             <p class="eyebrow eyebrow--light">// 06 — contato</p>
             <h2 class="section__title" id="contact-title">Vamos construir <span class="hl hl--light">algo juntos?</span></h2>
-            <p class="contact__lead">Estou disponível para <b>estágio</b> em DevOps, cloud e infraestrutura. Respondo rápido.</p>
+            <p class="contact__lead">Bora trocar ideia sobre <b>DevOps</b>, <b>OpenShift</b>, cloud e segurança — ou sobre uma oportunidade. Respondo rápido.</p>
 
             <div class="contact__email">
               <a href="mailto:pdanilodev@gmail.com" class="contact__mail">pdanilodev@gmail.com</a>
@@ -378,7 +403,7 @@
             </div>
             <div class="field">
               <label for="f-msg">Mensagem</label>
-              <textarea id="f-msg" name="message" rows="4" required placeholder="Conta um pouco sobre a vaga ou o projeto"></textarea>
+              <textarea id="f-msg" name="message" rows="4" required placeholder="Conta um pouco sobre a ideia, a vaga ou o projeto"></textarea>
             </div>
             <p class="form__error" id="formError" role="alert"></p>
             <button class="btn btn--light" type="submit">Enviar mensagem <svg class="ic"><use href="#i-arrow"/></svg></button>
@@ -399,16 +424,6 @@
       <a class="footer__top" href="#inicio">voltar ao topo ↑</a>
     </div>
   </footer>
-
-  <!-- Modal de projeto -->
-  <dialog class="modal" id="modal" aria-labelledby="modalTitle">
-    <div class="window__bar">
-      <span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
-      <span class="window__title" id="modalFile">case.md</span>
-      <button class="icon-btn icon-btn--sm" type="button" id="modalClose" aria-label="Fechar"><svg class="ic"><use href="#i-close"/></svg></button>
-    </div>
-    <div class="modal__body" id="modalBody"></div>
-  </dialog>
 
   <script src="assets/js/main.js" defer></script>
 </body>

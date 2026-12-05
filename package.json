@@ -6,9 +6,11 @@
   "scripts": {
     "dev": "npx --yes serve -l 8080 .",
     "lint": "npm run lint:html && npm run lint:css && npm run lint:js",
-    "lint:html": "html-validate index.html 404.html",
+    "lint:html": "html-validate index.html 404.html projects/*.html",
     "lint:css": "stylelint \"assets/css/**/*.css\"",
-    "lint:js": "eslint assets/js"
+    "lint:js": "eslint assets/js",
+    "build:cases": "node scripts/build-cases.mjs",
+    "check:cases": "node scripts/build-cases.mjs && git diff --exit-code -- projects/"
   },
   "devDependencies": {
     "@eslint/js": "^9.17.0",

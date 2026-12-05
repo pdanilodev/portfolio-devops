@@ -23,6 +23,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Páginas de case atualizadas?
+        run: npm run check:cases
       - run: npm run lint
 
   docker:
@@ -38,6 +40,7 @@ jobs:
           docker run -d --name web -p 8080:80 portfolio:ci
           for i in $(seq 1 15); do curl -fsS http://localhost:8080/healthz && break; sleep 1; done
           curl -fsS http://localhost:8080/ | grep -q "Pablo Danilo"
+          curl -fsS http://localhost:8080/projects/portfolio | grep -q "Este portfólio"
           test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/nao-existe)" = "404"
           echo "smoke test ok"
       - name: Logs em caso de falha

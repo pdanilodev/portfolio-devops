@@ -1,0 +1,170 @@
+[
+  {
+    "slug": "portfolio",
+    "cat": "cicd",
+    "badge": "Código aberto",
+    "mark": "CI/CD",
+    "featured": true,
+    "title": "Este portfólio",
+    "highlight": "portfólio",
+    "subtitle": "Site tratado como produto: testado, versionado e com deploy contínuo",
+    "summary": "HTML, CSS e JS puros com pipeline de CI/CD, Docker e Vercel.",
+    "arch": ["git push", "actions: lint", "docker build", "smoke test", "vercel + ghcr"],
+    "icons": [["githubactions", "GitHub Actions"], ["docker", "Docker"], ["vercel", "Vercel"], ["nginx", "Nginx"], ["github", "GitHub"]],
+    "links": [["Repositório", "https://github.com/pdanilodev/portfolio-devops"], ["Site no ar", "https://portfolio-devops-indol.vercel.app"]],
+    "sections": [
+      { "id": "motivacao", "title": "A motivação", "blocks": [
+        { "p": "Eu queria um lugar que mostrasse de verdade o que eu faço, e não só um currículo em PDF. Como trabalho com DevOps, fazia sentido o próprio site ser uma prova disso: um serviço com pipeline, testes, container e deploy automático, igual ao que eu opero no dia a dia." }
+      ]},
+      { "id": "planejamento", "title": "Planejamento", "blocks": [
+        { "list": [
+          "**Identidade:** pixel art em azul e branco com textura granulada, partindo do meu avatar e do monograma PD.",
+          "**Conteúdo:** pensado para recrutadores de infraestrutura: stack organizada pelo ciclo DevOps, projetos com arquitetura e experiência com foco em operação.",
+          "**Referência:** a estrutura de navegação e de cases foi inspirada em portfólios de profissionais que admiro, adaptada ao meu estilo."
+        ]}
+      ]},
+      { "id": "decisoes", "title": "Decisões técnicas", "blocks": [
+        { "p": "**Sem framework e sem dependências em runtime.** Só HTML, CSS e JavaScript. Fontes e ícones são servidos pelo próprio site, sem chamadas a terceiros." },
+        { "p": "**Segurança:** Content-Security-Policy, HSTS e cabeçalhos de segurança configurados tanto na Vercel (vercel.json) quanto no Nginx da imagem Docker." },
+        { "p": "**Conteúdo como dados:** projetos e publicações do LinkedIn vivem em arquivos JSON. As páginas de case são geradas por um script e o CI falha se alguém esquecer de gerá-las." },
+        { "p": "**Dois destinos de deploy:** a Vercel publica o site a cada push; em paralelo, uma imagem Docker multi-arquitetura vai para o GHCR, pronta para rodar no meu Raspberry Pi ou num cluster Kubernetes." }
+      ]},
+      { "id": "resultado", "title": "Resultado", "blocks": [
+        { "h3": "Arquitetura" },
+        { "tree": "portfolio-devops/\n├── index.html              página principal\n├── projects/               uma página por case (gerada)\n├── assets/\n│   ├── css/ js/            estilos e comportamento\n│   ├── data/               projetos e posts em JSON\n│   ├── fonts/ icons/       servidos pelo próprio site\n│   └── img/\n├── scripts/                gerador de cases e posts\n├── deploy/nginx.conf       headers de segurança e /healthz\n├── deploy/k8s/             Deployment + Service com probes\n├── Dockerfile              Nginx Alpine, multi-arch\n├── vercel.json             build, headers e cache\n└── .github/workflows/      ci · image · add-post" },
+        { "h3": "Provas técnicas" },
+        { "proofs": [
+          ["CI no GitHub Actions", "lint de HTML, CSS e JS a cada push e pull request"],
+          ["Smoke test", "o container sobe e responde /healthz, a home e o 404"],
+          ["Imagem multi-arch", "amd64 e arm64 publicadas no GHCR"],
+          ["Deploy contínuo", "produção na Vercel a cada push na main"],
+          ["Dependabot", "atualizações agrupadas de actions, npm e Docker"]
+        ]}
+      ]},
+      { "id": "aprendizados", "title": "O que aprendi", "blocks": [
+        { "list": [
+          "Tratar um site estático com o mesmo rigor de um serviço: pipeline, testes e rollback fácil.",
+          "Configurar cabeçalhos de segurança e CSP sem quebrar a página.",
+          "Gerar conteúdo a partir de dados e validar isso no CI."
+        ]}
+      ]}
+    ]
+  },
+  {
+    "slug": "aws-ec2",
+    "cat": "cloud",
+    "badge": "Projeto prático",
+    "mark": "EC2",
+    "title": "Deploy na AWS EC2",
+    "highlight": "AWS EC2",
+    "subtitle": "Aplicação em produção num servidor Linux na nuvem",
+    "summary": "Provisionamento, deploy e monitoramento de uma aplicação numa instância EC2.",
+    "arch": ["usuário", "internet", "security group", "EC2 · linux", "app"],
+    "icons": [["amazonwebservices", "AWS"], ["linux", "Linux"], ["docker", "Docker"]],
+    "links": [],
+    "sections": [
+      { "id": "desafio", "title": "O desafio", "blocks": [
+        { "p": "Colocar uma aplicação em produção na nuvem cuidando de toda a camada de infraestrutura, da criação do servidor até o acompanhamento dele rodando." }
+      ]},
+      { "id": "arquitetura", "title": "Arquitetura", "blocks": [
+        { "flow": true },
+        { "p": "O tráfego chega pela internet, passa pelas regras do Security Group e é atendido pela aplicação rodando numa instância EC2 com Linux." }
+      ]},
+      { "id": "o-que-fiz", "title": "O que eu fiz", "blocks": [
+        { "list": [
+          "Provisionei e configurei a instância EC2 na AWS para hospedar a aplicação em produção.",
+          "Fiz o deploy da aplicação em ambiente Linux.",
+          "Acompanhei a disponibilidade e o desempenho do servidor."
+        ]}
+      ]},
+      { "id": "aprendizados", "title": "O que aprendi", "blocks": [
+        { "list": [
+          "Ciclo de vida de uma instância na AWS e controle de acesso pela rede.",
+          "Administração de servidor Linux exposto à internet.",
+          "Por que monitorar desde o primeiro dia, e não depois do primeiro problema."
+        ]}
+      ]},
+      { "id": "proximos", "title": "Próximos passos", "blocks": [
+        { "list": ["Provisionar a instância com infraestrutura como código.", "Centralizar métricas e alertas no Grafana."] }
+      ]}
+    ]
+  },
+  {
+    "slug": "kubernetes",
+    "cat": "containers",
+    "badge": "Projeto prático",
+    "mark": "K8s",
+    "title": "Deploy em Kubernetes",
+    "highlight": "Kubernetes",
+    "subtitle": "Orquestração declarativa com manifests YAML",
+    "summary": "Aplicação containerizada num cluster com Deployments e Services.",
+    "arch": ["kubectl apply", "deployment", "replicaset", "pods ×N", "service"],
+    "icons": [["kubernetes", "Kubernetes"], ["docker", "Docker"], ["yaml", "YAML"], ["linux", "Linux"]],
+    "links": [],
+    "sections": [
+      { "id": "desafio", "title": "O desafio", "blocks": [
+        { "p": "Sair do \"subir container na mão\" para uma orquestração declarativa: descrever o estado desejado da aplicação e deixar o cluster garantir esse estado." }
+      ]},
+      { "id": "arquitetura", "title": "Arquitetura", "blocks": [
+        { "flow": true },
+        { "p": "Os manifests são aplicados com kubectl. O Deployment gerencia as réplicas da aplicação e o Service expõe os pods de forma estável dentro do cluster." }
+      ]},
+      { "id": "o-que-fiz", "title": "O que eu fiz", "blocks": [
+        { "list": [
+          "Implantei uma aplicação containerizada num cluster Kubernetes usando arquivos de manifesto.",
+          "Configurei Deployments e Services para orquestração.",
+          "Trabalhei a escalabilidade e a exposição da aplicação."
+        ]}
+      ]},
+      { "id": "aprendizados", "title": "O que aprendi", "blocks": [
+        { "list": [
+          "Pensar a infraestrutura de forma declarativa.",
+          "A relação entre Deployment, ReplicaSet, Pods e Service.",
+          "A base que hoje uso para trabalhar com OpenShift."
+        ]}
+      ]},
+      { "id": "proximos", "title": "Próximos passos", "blocks": [
+        { "list": ["Adicionar Ingress e probes de saúde.", "Escalar automaticamente com HPA."] }
+      ]}
+    ]
+  },
+  {
+    "slug": "home-lab",
+    "cat": "infra",
+    "badge": "Em operação",
+    "mark": "Pi 4",
+    "title": "Home Lab em Raspberry Pi 4",
+    "highlight": "Home Lab",
+    "subtitle": "Meu próprio servidor, administrado de ponta a ponta",
+    "summary": "Servidor doméstico com Linux, CasaOS e aplicações em containers.",
+    "arch": ["rede local", "raspberry pi 4", "linux + casaos", "docker", "apps"],
+    "icons": [["raspberrypi", "Raspberry Pi"], ["linux", "Linux"], ["docker", "Docker"]],
+    "links": [],
+    "sections": [
+      { "id": "desafio", "title": "O desafio", "blocks": [
+        { "p": "Ter um ambiente próprio para hospedar aplicações e praticar operação de verdade: se algo para, sou eu que resolvo." }
+      ]},
+      { "id": "arquitetura", "title": "Arquitetura", "blocks": [
+        { "flow": true },
+        { "p": "Um Raspberry Pi 4 na rede local roda Linux com CasaOS como camada de gerenciamento, e as aplicações rodam em containers Docker." }
+      ]},
+      { "id": "o-que-fiz", "title": "O que eu fiz", "blocks": [
+        { "list": [
+          "Configurei o servidor doméstico em Raspberry Pi 4 rodando Linux.",
+          "Faço o deploy e a manutenção de aplicações containerizadas.",
+          "Cuido de atualizações, backup e estabilidade do ambiente."
+        ]}
+      ]},
+      { "id": "aprendizados", "title": "O que aprendi", "blocks": [
+        { "list": [
+          "Rotina de manutenção: atualizar sem derrubar o que está rodando.",
+          "Backup só vale quando a restauração é testada.",
+          "Operar em hardware limitado (ARM) e escolher imagens compatíveis."
+        ]}
+      ]},
+      { "id": "proximos", "title": "Próximos passos", "blocks": [
+        { "list": ["Rodar este portfólio no Pi com k3s, usando a imagem do GHCR.", "Painel de monitoramento com Grafana."] }
+      ]}
+    ]
+  }
+]
