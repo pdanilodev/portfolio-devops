@@ -46,7 +46,9 @@ function page(p, i) {
   <meta property="og:type" content="article"/>
   <meta property="og:title" content="${esc(p.title)} · Pablo Danilo"/>
   <meta property="og:description" content="${esc(p.summary)}"/>
-  <meta property="og:image" content="../assets/img/og.jpg"/>
+  <meta property="og:image" content="https://pdanilo.com/assets/img/og.jpg"/>
+  <meta property="og:url" content="https://pdanilo.com/projects/${p.slug}"/>
+  <link rel="canonical" href="https://pdanilo.com/projects/${p.slug}"/>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg"/>
   <link rel="preload" href="../assets/fonts/pixelify-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin/>
   <link rel="stylesheet" href="../assets/css/style.css"/>

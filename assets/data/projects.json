@@ -266,7 +266,7 @@
     "summary": "HTML, CSS e JS puros com CI, Docker e deploy na Vercel.",
     "arch": ["git push", "actions: lint", "docker build", "smoke test", "vercel + ghcr"],
     "icons": [["githubactions", "GitHub Actions"], ["docker", "Docker"], ["vercel", "Vercel"], ["nginx", "Nginx"]],
-    "links": [["Repositório", "https://github.com/pdanilodev/portfolio-devops"], ["Site no ar", "https://portfolio-devops-indol.vercel.app"]],
+    "links": [["Repositório", "https://github.com/pdanilodev/portfolio-devops"], ["Site no ar", "https://pdanilo.com"]],
     "sections": [
       { "id": "motivacao", "title": "A motivação", "blocks": [
         { "p": "Eu queria um lugar que mostrasse de verdade o que eu faço, e não só um currículo em PDF. Como trabalho com DevOps, fazia sentido o próprio site ser uma prova disso: um serviço com pipeline, testes, container e deploy automático." }

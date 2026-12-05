@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://pdanilo.com/</loc></url>
+  <url><loc>https://pdanilo.com/projects/home-lab</loc></url>
+  <url><loc>https://pdanilo.com/projects/aws-ec2</loc></url>
+  <url><loc>https://pdanilo.com/projects/kubernetes</loc></url>
+  <url><loc>https://pdanilo.com/projects/terraform-floci</loc></url>
+  <url><loc>https://pdanilo.com/projects/api-cicd-devsecops</loc></url>
+  <url><loc>https://pdanilo.com/projects/opsdesk-openshift</loc></url>
+  <url><loc>https://pdanilo.com/projects/portfolio</loc></url>
+</urlset>
