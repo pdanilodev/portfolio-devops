@@ -1,0 +1,64 @@
+name: Adicionar post do LinkedIn
+
+# Rode pela aba Actions (dá pra usar no app do GitHub no celular).
+# O workflow atualiza assets/data/posts.json, faz commit na main e a Vercel publica sozinha.
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Link do post (Copiar link para a publicação)"
+        required: true
+      date:
+        description: "Data do post (AAAA-MM-DD). Vazio = hoje"
+        required: false
+      text:
+        description: "Texto do post"
+        required: true
+      image_url:
+        description: "URL da imagem do post (opcional, https)"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: add-post
+  cancel-in-progress: false
+
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Baixa a imagem (opcional)
+        id: img
+        if: ${{ inputs.image_url != '' }}
+        env:
+          IMAGE_URL: ${{ inputs.image_url }}
+        run: |
+          case "$IMAGE_URL" in https://*) ;; *) echo "image_url precisa ser https"; exit 1;; esac
+          name="$(date +%Y%m%d-%H%M%S).jpg"
+          curl -fsSL --max-filesize 5000000 -o "assets/img/posts/$name" "$IMAGE_URL"
+          file "assets/img/posts/$name" | grep -Eq 'JPEG|PNG|WebP' || { echo "arquivo não é imagem"; exit 1; }
+          echo "path=assets/img/posts/$name" >> "$GITHUB_OUTPUT"
+
+      - name: Atualiza posts.json
+        env:
+          POST_URL: ${{ inputs.url }}
+          POST_DATE: ${{ inputs.date }}
+          POST_TEXT: ${{ inputs.text }}
+          POST_IMAGE: ${{ steps.img.outputs.path }}
+        run: node scripts/add-post.mjs --url "$POST_URL" --date "${POST_DATE:-$(date +%F)}" --text "$POST_TEXT" --image "$POST_IMAGE"
+
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/data/posts.json assets/img/posts
+          git diff --cached --quiet && { echo "nada mudou"; exit 0; }
+          git commit -m "content: novo post do LinkedIn"
+          git push

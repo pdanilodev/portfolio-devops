@@ -46,6 +46,16 @@ git push main
                         └─► Raspberry Pi / k3s (docker compose ou kubectl)
 ```
 
+## Publicações do LinkedIn
+
+A seção de posts lê `assets/data/posts.json`. Para adicionar um post sem mexer em código:
+
+1. Vá em **Actions → Adicionar post do LinkedIn → Run workflow** (funciona no app do GitHub no celular).
+2. Cole o link do post, o texto e, se quiser, a URL da imagem.
+3. O workflow valida os dados, faz commit na `main` e a Vercel publica em seguida.
+
+Pelo terminal: `node scripts/add-post.mjs --url <link> --date 2026-12-05 --text "..."`.
+
 ## Rodando localmente
 
 ```bash
@@ -78,14 +88,16 @@ npm run lint                 # html + css + js
 │   ├── js/main.js           # interações (sem dependências)
 │   ├── fonts/               # woff2 self-hosted
 │   ├── icons/               # ícones de tecnologias (SVG)
-│   └── img/                 # avatar, logo e imagem de compartilhamento
+│   ├── data/posts.json      # publicações do LinkedIn
+│   └── img/                 # avatar, logo, posts e imagem de compartilhamento
 ├── deploy/
 │   ├── nginx.conf           # cabeçalhos de segurança, cache, /healthz
 │   └── k8s/portfolio.yaml   # Deployment + Service com probes
 ├── vercel.json             # build estático, headers e cache na Vercel
 ├── Dockerfile
 ├── docker-compose.yml
-└── .github/workflows/       # ci.yml · image.yml
+├── scripts/add-post.mjs     # adiciona posts ao feed
+└── .github/workflows/       # ci.yml · image.yml · add-post.yml
 ```
 
 ## Contato

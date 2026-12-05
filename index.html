@@ -32,6 +32,9 @@
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="i-news" viewBox="0 0 12 12" shape-rendering="crispEdges"><path fill="currentColor" d="M0 1h12v1h-12zM0 2h1v1h-1zM11 2h1v1h-1zM0 3h1v1h-1zM2 3h4v1h-4zM7 3h3v1h-3zM11 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM5 4h1v1h-1zM11 4h1v1h-1zM0 5h1v1h-1zM2 5h1v1h-1zM5 5h1v1h-1zM7 5h3v1h-3zM11 5h1v1h-1zM0 6h1v1h-1zM2 6h4v1h-4zM11 6h1v1h-1zM0 7h1v1h-1zM7 7h3v1h-3zM11 7h1v1h-1zM0 8h1v1h-1zM2 8h8v1h-8zM11 8h1v1h-1zM0 9h1v1h-1zM11 9h1v1h-1zM0 10h12v1h-12z"/></symbol>
+<symbol id="i-lock" viewBox="0 0 12 12" shape-rendering="crispEdges"><path fill="currentColor" d="M4 0h4v1h-4zM3 1h1v1h-1zM8 1h1v1h-1zM2 2h1v1h-1zM9 2h1v1h-1zM2 3h1v1h-1zM9 3h1v1h-1zM0 4h12v1h-12zM0 5h1v1h-1zM11 5h1v1h-1zM0 6h1v1h-1zM5 6h2v1h-2zM11 6h1v1h-1zM0 7h1v1h-1zM5 7h2v1h-2zM11 7h1v1h-1zM0 8h1v1h-1zM6 8h1v1h-1zM11 8h1v1h-1zM0 9h1v1h-1zM11 9h1v1h-1zM0 10h12v1h-12z"/></symbol>
+<symbol id="i-code" viewBox="0 0 12 12" shape-rendering="crispEdges"><path fill="currentColor" d="M3 2h1v1h-1zM8 2h1v1h-1zM2 3h1v1h-1zM8 3h1v1h-1zM1 4h1v1h-1zM7 4h1v1h-1zM0 5h1v1h-1zM7 5h1v1h-1zM1 6h1v1h-1zM6 6h1v1h-1zM2 7h1v1h-1zM6 7h1v1h-1zM3 8h1v1h-1zM5 8h1v1h-1zM5 9h1v1h-1z"/></symbol>
 <symbol id="i-home" viewBox="0 0 12 12" shape-rendering="crispEdges"><path fill="currentColor" d="M5 0h2v1h-2zM4 1h4v1h-4zM3 2h2v1h-2zM7 2h2v1h-2zM2 3h2v1h-2zM8 3h2v1h-2zM1 4h2v1h-2zM9 4h2v1h-2zM0 5h12v1h-12zM1 6h1v1h-1zM10 6h1v1h-1zM1 7h1v1h-1zM4 7h4v1h-4zM10 7h1v1h-1zM1 8h1v1h-1zM4 8h1v1h-1zM7 8h1v1h-1zM10 8h1v1h-1zM1 9h1v1h-1zM4 9h1v1h-1zM7 9h1v1h-1zM10 9h1v1h-1zM1 10h1v1h-1zM4 10h1v1h-1zM7 10h1v1h-1zM10 10h1v1h-1zM1 11h4v1h-4zM7 11h4v1h-4z"/></symbol>
 <symbol id="i-folder" viewBox="0 0 12 12" shape-rendering="crispEdges"><path fill="currentColor" d="M1 1h4v1h-4zM1 2h1v1h-1zM4 2h7v1h-7zM1 3h1v1h-1zM10 3h1v1h-1zM1 4h10v1h-10zM1 5h1v1h-1zM10 5h1v1h-1zM1 6h1v1h-1zM10 6h1v1h-1zM1 7h1v1h-1zM10 7h1v1h-1zM1 8h1v1h-1zM10 8h1v1h-1zM1 9h1v1h-1zM10 9h1v1h-1zM1 10h10v1h-10z"/></symbol>
 <symbol id="i-user" viewBox="0 0 12 12" shape-rendering="crispEdges"><path fill="currentColor" d="M4 0h4v1h-4zM3 1h1v1h-1zM8 1h1v1h-1zM3 2h1v1h-1zM8 2h1v1h-1zM3 3h1v1h-1zM8 3h1v1h-1zM4 4h4v1h-4zM2 6h8v1h-8zM1 7h1v1h-1zM10 7h1v1h-1zM1 8h1v1h-1zM10 8h1v1h-1zM1 9h1v1h-1zM10 9h1v1h-1zM1 10h10v1h-10z"/></symbol>
@@ -78,7 +81,8 @@
         <li><a class="nav__link is-active" href="#inicio" data-section="inicio"><svg class="ic"><use href="#i-home"/></svg><span>Início</span></a></li>
         <li><a class="nav__link" href="#stack" data-section="stack"><svg class="ic"><use href="#i-stack"/></svg><span>Stack</span></a></li>
         <li><a class="nav__link" href="#projetos" data-section="projetos"><svg class="ic"><use href="#i-folder"/></svg><span>Projetos</span></a></li>
-        <li><a class="nav__link" href="#trajetoria" data-section="trajetoria"><svg class="ic"><use href="#i-pipe"/></svg><span>Trajetória</span></a></li>
+        <li><a class="nav__link" href="#experiencia" data-section="experiencia"><svg class="ic"><use href="#i-pipe"/></svg><span>Experiência</span></a></li>
+        <li><a class="nav__link" href="#posts" data-section="posts"><svg class="ic"><use href="#i-news"/></svg><span>Posts</span></a></li>
         <li><a class="nav__link" href="#sobre" data-section="sobre"><svg class="ic"><use href="#i-user"/></svg><span>Sobre</span></a></li>
         <li><a class="nav__link" href="#contato" data-section="contato"><svg class="ic"><use href="#i-mail"/></svg><span>Contato</span></a></li>
       </ul>
@@ -150,39 +154,34 @@
       </div>
     </section>
 
-    <!-- Stack -->
+    <!-- Stack: ciclo DevOps -->
     <section class="section stack" id="stack" aria-labelledby="stack-title">
       <div class="container">
         <header class="section__head reveal">
           <p class="eyebrow">// 01 — stack</p>
-          <h2 class="section__title" id="stack-title">Ferramentas que <span class="hl">utilizo</span></h2>
+          <h2 class="section__title" id="stack-title">Minha stack no <span class="hl">ciclo DevOps</span></h2>
+          <p class="section__lead">Clique em cada etapa do loop para ver as ferramentas que uso e onde já apliquei cada uma.</p>
         </header>
-      </div>
 
-      <div class="marquee" aria-hidden="true">
-        <div class="marquee__track" id="marquee"></div>
-      </div>
+        <div class="loop reveal">
+          <div class="loop__stage">
+            <svg class="loop__svg" id="loopSvg" viewBox="0 36 640 228" role="img" aria-label="Diagrama do ciclo DevOps em forma de infinito">
+              <path id="loopPath" class="loop__track" d="M320 150 C 380 52, 590 52, 590 150 C 590 248, 380 248, 320 150 C 260 52, 50 52, 50 150 C 50 248, 260 248, 320 150 Z"/>
+              <path class="loop__flow" d="M320 150 C 380 52, 590 52, 590 150 C 590 248, 380 248, 320 150 C 260 52, 50 52, 50 150 C 50 248, 260 248, 320 150 Z"/>
+              <text class="loop__side" x="150" y="155">DEV</text>
+              <text class="loop__side" x="490" y="155">OPS</text>
+              <g id="loopNodes"></g>
+            </svg>
+          </div>
 
-      <div class="container">
-        <div class="skills">
-          <article class="skill-card reveal">
-            <h3><svg class="ic"><use href="#i-stack"/></svg> Cloud &amp; DevOps</h3>
-            <ul class="chips"><li>AWS</li><li>Docker</li><li>Kubernetes</li><li>GitHub Actions</li><li>Jenkins</li><li>Azure</li><li>Linux Server</li></ul>
-          </article>
-          <article class="skill-card reveal">
-            <h3><svg class="ic"><use href="#i-shield"/></svg> Infra &amp; Redes</h3>
-            <ul class="chips"><li>TCP/IP</li><li>DNS</li><li>DHCP</li><li>VLANs</li><li>Firewall</li><li>VPN</li><li>Wireshark</li><li>Nmap</li><li>tcpdump</li></ul>
-          </article>
-          <article class="skill-card reveal">
-            <h3><svg class="ic"><use href="#i-terminal"/></svg> Linguagens &amp; Scripts</h3>
-            <ul class="chips"><li>Python</li><li>Bash / Zsh</li><li>Java</li><li>YAML</li></ul>
-          </article>
-          <article class="skill-card reveal">
-            <h3><svg class="ic"><use href="#i-folder"/></svg> Aplicações</h3>
-            <ul class="chips"><li>React</li><li>Next.js</li><li>Node.js</li><li>ASP.NET Core</li><li>APIs REST</li><li>UI/UX</li></ul>
-          </article>
+          <div class="loop__tabs" role="tablist" aria-label="Etapas do ciclo DevOps" id="loopTabs"></div>
+
+          <article class="loop__panel" id="loopPanel" role="tabpanel" aria-live="polite"></article>
         </div>
-        <p class="stack__next reveal"><span class="muted">próximos passos →</span> observabilidade com <b>Grafana</b> e <b>Elastic/Kibana</b>, compliance de TI e <b>PCI DSS</b>.</p>
+
+        <div class="marquee" aria-hidden="true">
+          <div class="marquee__track" id="marquee"></div>
+        </div>
       </div>
     </section>
 
@@ -191,136 +190,94 @@
       <div class="container">
         <header class="section__head reveal">
           <p class="eyebrow">// 02 — projetos</p>
-          <h2 class="section__title" id="proj-title">O que eu já <span class="hl">coloquei no ar</span></h2>
-          <p class="section__lead">Projetos práticos de infraestrutura: do provisionamento ao monitoramento.</p>
+          <h2 class="section__title" id="proj-title">Infra que eu <span class="hl">coloquei no ar</span></h2>
+          <p class="section__lead">Cada projeto com o problema, a arquitetura, o que eu fiz e o que vem a seguir.</p>
         </header>
 
-        <div class="projects__grid">
-          <article class="project reveal" data-project="aws">
-            <div class="project__cover">
-              <span class="project__mark" aria-hidden="true">EC2</span>
-              <div class="diagram" aria-hidden="true">
-                <span class="node">user</span><span class="wire"></span><span class="node node--hl">EC2</span><span class="wire"></span><span class="node">docker</span>
-              </div>
-              <ul class="project__icons"><li title="AWS"><span class="ti" style="-webkit-mask-image:url(assets/icons/amazonwebservices.svg);mask-image:url(assets/icons/amazonwebservices.svg)"></span></li><li title="Linux"><span class="ti" style="-webkit-mask-image:url(assets/icons/linux.svg);mask-image:url(assets/icons/linux.svg)"></span></li><li title="Docker"><span class="ti" style="-webkit-mask-image:url(assets/icons/docker.svg);mask-image:url(assets/icons/docker.svg)"></span></li></ul>
-            </div>
-            <div class="project__body">
-              <div>
-                <h3>Deploy &amp; monitoramento na AWS</h3>
-                <p>Aplicação em produção numa instância EC2</p>
-              </div>
-              <button class="btn btn--ghost btn--sm" type="button" data-open="aws">Ver case</button>
-            </div>
-          </article>
-
-          <article class="project reveal" data-project="pi">
-            <div class="project__cover">
-              <span class="project__mark" aria-hidden="true">Pi 4</span>
-              <div class="diagram" aria-hidden="true">
-                <span class="node">casaos</span><span class="wire"></span><span class="node node--hl">rpi4</span><span class="wire"></span><span class="node">apps</span>
-              </div>
-              <ul class="project__icons"><li title="Raspberry Pi"><span class="ti" style="-webkit-mask-image:url(assets/icons/raspberrypi.svg);mask-image:url(assets/icons/raspberrypi.svg)"></span></li><li title="Linux"><span class="ti" style="-webkit-mask-image:url(assets/icons/linux.svg);mask-image:url(assets/icons/linux.svg)"></span></li><li title="Docker"><span class="ti" style="-webkit-mask-image:url(assets/icons/docker.svg);mask-image:url(assets/icons/docker.svg)"></span></li></ul>
-            </div>
-            <div class="project__body">
-              <div>
-                <h3>Home Server em Raspberry Pi 4</h3>
-                <p>Meu próprio servidor, rodando 24/7</p>
-              </div>
-              <button class="btn btn--ghost btn--sm" type="button" data-open="pi">Ver case</button>
-            </div>
-          </article>
-
-          <article class="project reveal" data-project="k8s">
-            <div class="project__cover">
-              <span class="project__mark" aria-hidden="true">K8s</span>
-              <div class="diagram" aria-hidden="true">
-                <span class="node">svc</span><span class="wire"></span><span class="node node--hl">deploy</span><span class="wire"></span><span class="node">pods×3</span>
-              </div>
-              <ul class="project__icons"><li title="Kubernetes"><span class="ti" style="-webkit-mask-image:url(assets/icons/kubernetes.svg);mask-image:url(assets/icons/kubernetes.svg)"></span></li><li title="Docker"><span class="ti" style="-webkit-mask-image:url(assets/icons/docker.svg);mask-image:url(assets/icons/docker.svg)"></span></li><li title="YAML"><span class="ti" style="-webkit-mask-image:url(assets/icons/yaml.svg);mask-image:url(assets/icons/yaml.svg)"></span></li></ul>
-            </div>
-            <div class="project__body">
-              <div>
-                <h3>Deploy em Kubernetes</h3>
-                <p>Orquestração com manifests YAML</p>
-              </div>
-              <button class="btn btn--ghost btn--sm" type="button" data-open="k8s">Ver case</button>
-            </div>
-          </article>
-
-          <article class="project project--self reveal" data-project="site">
-            <div class="project__cover">
-              <span class="project__mark" aria-hidden="true">CI/CD</span>
-              <div class="diagram" aria-hidden="true">
-                <span class="node">push</span><span class="wire"></span><span class="node node--hl">actions</span><span class="wire"></span><span class="node">deploy</span>
-              </div>
-              <ul class="project__icons"><li title="GitHub Actions"><span class="ti" style="-webkit-mask-image:url(assets/icons/githubactions.svg);mask-image:url(assets/icons/githubactions.svg)"></span></li><li title="Docker"><span class="ti" style="-webkit-mask-image:url(assets/icons/docker.svg);mask-image:url(assets/icons/docker.svg)"></span></li><li title="Nginx"><span class="ti" style="-webkit-mask-image:url(assets/icons/nginx.svg);mask-image:url(assets/icons/nginx.svg)"></span></li></ul>
-            </div>
-            <div class="project__body">
-              <div>
-                <h3>Este portfólio</h3>
-                <p>HTML, CSS e JS puros, com pipeline de CI/CD</p>
-              </div>
-              <button class="btn btn--ghost btn--sm" type="button" data-open="site">Ver case</button>
-            </div>
-          </article>
-        </div>
+        <div class="projects__filters reveal" role="group" aria-label="Filtrar projetos" id="projFilters"></div>
+        <div class="projects__grid" id="projGrid"></div>
       </div>
     </section>
 
-    <!-- Trajetória -->
-    <section class="section journey" id="trajetoria" aria-labelledby="journey-title">
+    <!-- Experiência -->
+    <section class="section journey" id="experiencia" aria-labelledby="journey-title">
       <div class="container">
         <header class="section__head reveal">
-          <p class="eyebrow">// 03 — trajetória</p>
-          <h2 class="section__title" id="journey-title">Minha <span class="hl">pipeline</span> até aqui</h2>
-          <p class="section__lead">Cada etapa passou nos testes. A próxima está rodando.</p>
+          <p class="eyebrow">// 03 — experiência</p>
+          <h2 class="section__title" id="journey-title">Experiência <span class="hl">na prática</span></h2>
+          <p class="section__lead">Onde eu aprendi a operar infraestrutura de verdade: com usuário real, máquina real e problema real.</p>
         </header>
 
-        <ol class="pipeline">
-          <li class="stage stage--done reveal">
-            <div class="stage__status"><svg class="ic"><use href="#i-check"/></svg></div>
-            <div class="stage__card">
-              <p class="stage__job">job: <b>base</b></p>
-              <h3>SESI Paulista</h3>
-              <p class="stage__role">Ensino Médio</p>
-              <p class="stage__time">02/2023 – 12/2025</p>
-            </div>
-          </li>
-          <li class="stage stage--done reveal">
-            <div class="stage__status"><svg class="ic"><use href="#i-check"/></svg></div>
-            <div class="stage__card">
-              <p class="stage__job">job: <b>experiência</b></p>
-              <h3>Prefeitura do Paulista</h3>
-              <p class="stage__role">Estagiário de Tecnologia · SEDURTMA</p>
-              <p class="stage__time">mai 2024 – jan 2025</p>
-              <ul class="stage__list">
-                <li>Suporte técnico em infraestrutura de TI: configuração, manutenção e resolução de problemas em equipamentos e laboratórios.</li>
-                <li>Organização e documentação de processos técnicos, garantindo continuidade e padronização das rotinas.</li>
+        <div class="xp">
+          <article class="job reveal">
+            <header class="job__head">
+              <div class="job__logo" aria-hidden="true"><svg class="ic"><use href="#i-terminal"/></svg></div>
+              <div>
+                <p class="job__kind"><span class="tag tag--run">em operação</span> projeto pessoal contínuo</p>
+                <h3>Home Lab · Servidor próprio</h3>
+                <p class="job__org">Raspberry Pi 4 · Linux · CasaOS · Docker</p>
+              </div>
+            </header>
+            <div class="job__body">
+              <p>Mantenho um servidor doméstico rodando aplicações containerizadas. Sou o "time de plantão" dele: se cai, sou eu que resolvo.</p>
+              <ul class="job__list">
+                <li><b>Operação:</b> deploy e manutenção de aplicações em containers no Raspberry Pi 4.</li>
+                <li><b>Confiabilidade:</b> responsável por atualizações, backup e estabilidade do ambiente.</li>
+                <li><b>Administração:</b> configuração do sistema Linux e do CasaOS como plataforma de hospedagem.</li>
               </ul>
+              <ul class="chips"><li>Linux</li><li>Docker</li><li>CasaOS</li><li>Backup</li><li>Sysadmin</li></ul>
             </div>
-          </li>
-          <li class="stage stage--running reveal">
-            <div class="stage__status"><span class="spinner" aria-hidden="true"></span></div>
-            <div class="stage__card">
-              <p class="stage__job">job: <b>graduação</b> <span class="tag tag--run">running</span></p>
-              <h3>UniFBV</h3>
-              <p class="stage__role">Bacharelado em Ciência da Computação</p>
-              <p class="stage__time">07/2026 – 07/2030</p>
-            </div>
-          </li>
-          <li class="stage stage--pending reveal">
-            <div class="stage__status"><span class="pending" aria-hidden="true"></span></div>
-            <div class="stage__card stage__card--cta">
-              <p class="stage__job">job: <b>próximo-estágio</b> <span class="tag">aguardando aprovação</span></p>
-              <h3>Estágio em DevOps / Cloud / SecOps</h3>
-              <p class="stage__role">Essa etapa depende de você.</p>
-              <a class="btn btn--primary btn--sm" href="#contato">Aprovar deploy <svg class="ic"><use href="#i-arrow"/></svg></a>
-            </div>
-          </li>
-        </ol>
+          </article>
 
-        <div class="certs">
-          <h3 class="certs__title reveal"><svg class="ic"><use href="#i-cert"/></svg> Formação complementar</h3>
+          <article class="job reveal">
+            <header class="job__head">
+              <div class="job__logo" aria-hidden="true"><svg class="ic"><use href="#i-shield"/></svg></div>
+              <div>
+                <p class="job__kind"><span class="tag">mai 2024 – jan 2025</span> estágio · 9 meses</p>
+                <h3>Estagiário de Tecnologia</h3>
+                <p class="job__org">Prefeitura do Paulista · SEDURTMA</p>
+              </div>
+            </header>
+            <div class="job__body">
+              <p>Meu primeiro contato com infraestrutura de verdade: equipamentos e ambientes usados por pessoas todos os dias.</p>
+              <ul class="job__list">
+                <li><b>Suporte e troubleshooting:</b> configuração, manutenção e resolução de problemas em equipamentos e ambientes de laboratório.</li>
+                <li><b>Documentação:</b> organização e padronização de processos técnicos, garantindo continuidade das rotinas — a mesma ideia dos runbooks em DevOps.</li>
+              </ul>
+              <ul class="chips"><li>Infraestrutura de TI</li><li>Troubleshooting</li><li>Documentação</li><li>Padronização</li></ul>
+            </div>
+          </article>
+        </div>
+
+        <div class="edu">
+          <h3 class="certs__title reveal"><svg class="ic"><use href="#i-cert"/></svg> Formação</h3>
+          <ol class="pipeline pipeline--compact">
+            <li class="stage stage--done reveal">
+              <div class="stage__status"><svg class="ic"><use href="#i-check"/></svg></div>
+              <div class="stage__card">
+                <p class="stage__job">job: <b>ensino-medio</b> <span class="tag">passed</span></p>
+                <h3>SESI Paulista</h3>
+                <p class="stage__time">02/2023 – 12/2025</p>
+              </div>
+            </li>
+            <li class="stage stage--running reveal">
+              <div class="stage__status"><span class="spinner" aria-hidden="true"></span></div>
+              <div class="stage__card">
+                <p class="stage__job">job: <b>graduacao</b> <span class="tag tag--run">running</span></p>
+                <h3>UniFBV · Ciência da Computação</h3>
+                <p class="stage__time">07/2026 – 07/2030</p>
+              </div>
+            </li>
+            <li class="stage stage--pending reveal">
+              <div class="stage__status"><span class="pending" aria-hidden="true"></span></div>
+              <div class="stage__card stage__card--cta">
+                <p class="stage__job">job: <b>proximo-estagio</b> <span class="tag">aguardando aprovação</span></p>
+                <h3>Estágio em DevOps / Cloud / SecOps</h3>
+                <a class="btn btn--primary btn--sm" href="#contato">Aprovar deploy <svg class="ic"><use href="#i-arrow"/></svg></a>
+              </div>
+            </li>
+          </ol>
+
           <ul class="certs__grid">
             <li class="cert reveal"><span class="cert__org">Rocketseat</span><span class="cert__name">Containers com Docker e Docker Compose</span></li>
             <li class="cert reveal"><span class="cert__org">Rocketseat</span><span class="cert__name">DevOps Culture Fundamentals</span></li>
@@ -332,11 +289,30 @@
       </div>
     </section>
 
+    <!-- Publicações -->
+    <section class="section posts" id="posts" aria-labelledby="posts-title">
+      <div class="container">
+        <header class="section__head section__head--row reveal">
+          <div>
+            <p class="eyebrow">// 04 — publicações</p>
+            <h2 class="section__title" id="posts-title">O que ando <span class="hl">postando</span></h2>
+            <p class="section__lead">Minhas últimas publicações no LinkedIn.</p>
+          </div>
+          <a class="btn btn--ghost btn--sm" href="https://www.linkedin.com/in/pdanilodev/recent-activity/all/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-linkedin"/></svg> Seguir no LinkedIn</a>
+        </header>
+        <ul class="feed" id="feed" aria-busy="true">
+          <li class="post post--skeleton" aria-hidden="true"></li>
+          <li class="post post--skeleton" aria-hidden="true"></li>
+          <li class="post post--skeleton" aria-hidden="true"></li>
+        </ul>
+      </div>
+    </section>
+
     <!-- Sobre -->
     <section class="section about" id="sobre" aria-labelledby="about-title">
       <div class="container about__grid">
         <header class="section__head reveal">
-          <p class="eyebrow">// 04 — sobre</p>
+          <p class="eyebrow">// 05 — sobre</p>
           <h2 class="section__title" id="about-title">Quem está por <span class="hl">trás do terminal</span></h2>
         </header>
 
@@ -373,7 +349,7 @@
       <div class="container">
         <div class="contact__panel reveal">
           <div class="contact__copy">
-            <p class="eyebrow eyebrow--light">// 05 — contato</p>
+            <p class="eyebrow eyebrow--light">// 06 — contato</p>
             <h2 class="section__title" id="contact-title">Vamos construir <span class="hl hl--light">algo juntos?</span></h2>
             <p class="contact__lead">Estou disponível para <b>estágio</b> em DevOps, cloud e infraestrutura. Respondo rápido.</p>
 
