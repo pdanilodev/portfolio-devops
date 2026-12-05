@@ -4,11 +4,11 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title>Este portfólio · Pablo Danilo</title>
-  <meta name="description" content="HTML, CSS e JS puros com pipeline de CI/CD, Docker e Vercel."/>
+  <meta name="description" content="HTML, CSS e JS puros com CI, Docker e deploy na Vercel."/>
   <meta name="theme-color" content="#1F4FFF"/>
   <meta property="og:type" content="article"/>
   <meta property="og:title" content="Este portfólio · Pablo Danilo"/>
-  <meta property="og:description" content="HTML, CSS e JS puros com pipeline de CI/CD, Docker e Vercel."/>
+  <meta property="og:description" content="HTML, CSS e JS puros com CI, Docker e deploy na Vercel."/>
   <meta property="og:image" content="../assets/img/og.jpg"/>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg"/>
   <link rel="preload" href="../assets/fonts/pixelify-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin/>
@@ -65,10 +65,10 @@
       <p class="case__badge">Código aberto</p>
       <h1 class="case__title">Este <mark>portfólio</mark></h1>
       <p class="case__subtitle">Site tratado como produto: testado, versionado e com deploy contínuo</p>
-      <ul class="case__icons"><li title="GitHub Actions"><span class="ti" role="img" aria-label="GitHub Actions" style="-webkit-mask-image:url(../assets/icons/githubactions.svg);mask-image:url(../assets/icons/githubactions.svg)"></span></li><li title="Docker"><span class="ti" role="img" aria-label="Docker" style="-webkit-mask-image:url(../assets/icons/docker.svg);mask-image:url(../assets/icons/docker.svg)"></span></li><li title="Vercel"><span class="ti" role="img" aria-label="Vercel" style="-webkit-mask-image:url(../assets/icons/vercel.svg);mask-image:url(../assets/icons/vercel.svg)"></span></li><li title="Nginx"><span class="ti" role="img" aria-label="Nginx" style="-webkit-mask-image:url(../assets/icons/nginx.svg);mask-image:url(../assets/icons/nginx.svg)"></span></li><li title="GitHub"><span class="ti" role="img" aria-label="GitHub" style="-webkit-mask-image:url(../assets/icons/github.svg);mask-image:url(../assets/icons/github.svg)"></span></li></ul>
+      <ul class="case__icons"><li title="GitHub Actions"><span class="ti" role="img" aria-label="GitHub Actions" style="-webkit-mask-image:url(../assets/icons/githubactions.svg);mask-image:url(../assets/icons/githubactions.svg)"></span></li><li title="Docker"><span class="ti" role="img" aria-label="Docker" style="-webkit-mask-image:url(../assets/icons/docker.svg);mask-image:url(../assets/icons/docker.svg)"></span></li><li title="Vercel"><span class="ti" role="img" aria-label="Vercel" style="-webkit-mask-image:url(../assets/icons/vercel.svg);mask-image:url(../assets/icons/vercel.svg)"></span></li><li title="Nginx"><span class="ti" role="img" aria-label="Nginx" style="-webkit-mask-image:url(../assets/icons/nginx.svg);mask-image:url(../assets/icons/nginx.svg)"></span></li></ul>
 
-      <div class="case__cover case__cover--blue">
-        <span class="project__mark" aria-hidden="true">CI/CD</span>
+      <div class="case__cover">
+        <span class="project__mark" aria-hidden="true">PD</span>
         <ol class="flow"><li class="flow__node">git push</li><li class="flow__node">actions: lint</li><li class="flow__node flow__node--hl">docker build</li><li class="flow__node">smoke test</li><li class="flow__node">vercel + ghcr</li></ol>
       </div>
 
@@ -81,18 +81,18 @@
         <article class="case__body">
           <section id="motivacao" class="case__section">
             <h2>A motivação</h2>
-            <p>Eu queria um lugar que mostrasse de verdade o que eu faço, e não só um currículo em PDF. Como trabalho com DevOps, fazia sentido o próprio site ser uma prova disso: um serviço com pipeline, testes, container e deploy automático, igual ao que eu opero no dia a dia.</p>
+            <p>Eu queria um lugar que mostrasse de verdade o que eu faço, e não só um currículo em PDF. Como trabalho com DevOps, fazia sentido o próprio site ser uma prova disso: um serviço com pipeline, testes, container e deploy automático.</p>
           </section>
           <section id="planejamento" class="case__section">
             <h2>Planejamento</h2>
-            <ul class="case__list"><li><b>Identidade:</b> pixel art em azul e branco com textura granulada, partindo do meu avatar e do monograma PD.</li><li><b>Conteúdo:</b> pensado para recrutadores de infraestrutura: stack organizada pelo ciclo DevOps, projetos com arquitetura e experiência com foco em operação.</li><li><b>Referência:</b> a estrutura de navegação e de cases foi inspirada em portfólios de profissionais que admiro, adaptada ao meu estilo.</li></ul>
+            <ul class="case__list"><li><b>Identidade:</b> pixel art em azul e branco com textura granulada, partindo do meu avatar e do monograma PD.</li><li><b>Conteúdo:</b> pensado para quem contrata infraestrutura: stack organizada pelo ciclo DevOps, projetos com arquitetura e experiência com foco em operação.</li><li><b>Referência:</b> a navegação e os cases foram inspirados em portfólios de profissionais que admiro, adaptados ao meu estilo.</li></ul>
           </section>
           <section id="decisoes" class="case__section">
             <h2>Decisões técnicas</h2>
-            <p><b>Sem framework e sem dependências em runtime.</b> Só HTML, CSS e JavaScript. Fontes e ícones são servidos pelo próprio site, sem chamadas a terceiros.</p>
-            <p><b>Segurança:</b> Content-Security-Policy, HSTS e cabeçalhos de segurança configurados tanto na Vercel (vercel.json) quanto no Nginx da imagem Docker.</p>
-            <p><b>Conteúdo como dados:</b> projetos e publicações do LinkedIn vivem em arquivos JSON. As páginas de case são geradas por um script e o CI falha se alguém esquecer de gerá-las.</p>
-            <p><b>Dois destinos de deploy:</b> a Vercel publica o site a cada push; em paralelo, uma imagem Docker multi-arquitetura vai para o GHCR, pronta para rodar no meu Raspberry Pi ou num cluster Kubernetes.</p>
+            <p><b>Sem framework e sem dependências em runtime.</b> Só HTML, CSS e JavaScript. Fontes e ícones são servidos pelo próprio site.</p>
+            <p><b>Segurança:</b> Content-Security-Policy, HSTS e cabeçalhos de segurança na Vercel (vercel.json) e no Nginx da imagem Docker.</p>
+            <p><b>Conteúdo como dados:</b> projetos e publicações vivem em JSON. As páginas de case são geradas por um script e o CI falha se elas estiverem desatualizadas.</p>
+            <p><b>Dois destinos de deploy:</b> a Vercel publica o site a cada push; em paralelo, uma imagem Docker multi-arquitetura vai para o GHCR, pronta para o Raspberry Pi ou um cluster Kubernetes.</p>
           </section>
           <section id="resultado" class="case__section">
             <h2>Resultado</h2>
@@ -112,18 +112,18 @@
 ├── vercel.json             build, headers e cache
 └── .github/workflows/      ci · image · add-post</code></pre>
             <h3>Provas técnicas</h3>
-            <ul class="proofs"><li><svg class="ic"><use href="#i-check"/></svg><div><b>CI no GitHub Actions</b><span>lint de HTML, CSS e JS a cada push e pull request</span></div></li><li><svg class="ic"><use href="#i-check"/></svg><div><b>Smoke test</b><span>o container sobe e responde /healthz, a home e o 404</span></div></li><li><svg class="ic"><use href="#i-check"/></svg><div><b>Imagem multi-arch</b><span>amd64 e arm64 publicadas no GHCR</span></div></li><li><svg class="ic"><use href="#i-check"/></svg><div><b>Deploy contínuo</b><span>produção na Vercel a cada push na main</span></div></li><li><svg class="ic"><use href="#i-check"/></svg><div><b>Dependabot</b><span>atualizações agrupadas de actions, npm e Docker</span></div></li></ul>
+            <ul class="proofs"><li><svg class="ic"><use href="#i-check"/></svg><div><b>CI no GitHub Actions</b><span>lint de HTML, CSS e JS a cada push e pull request</span></div></li><li><svg class="ic"><use href="#i-check"/></svg><div><b>Smoke test</b><span>o container sobe e responde /healthz, a home, um case e o 404</span></div></li><li><svg class="ic"><use href="#i-check"/></svg><div><b>Imagem multi-arch</b><span>amd64 e arm64 publicadas no GHCR</span></div></li><li><svg class="ic"><use href="#i-check"/></svg><div><b>Deploy contínuo</b><span>produção na Vercel a cada push na main</span></div></li></ul>
           </section>
           <section id="aprendizados" class="case__section">
             <h2>O que aprendi</h2>
-            <ul class="case__list"><li>Tratar um site estático com o mesmo rigor de um serviço: pipeline, testes e rollback fácil.</li><li>Configurar cabeçalhos de segurança e CSP sem quebrar a página.</li><li>Gerar conteúdo a partir de dados e validar isso no CI.</li></ul>
+            <ul class="case__list"><li>Tratar um site estático com o mesmo rigor de um serviço.</li><li>Configurar cabeçalhos de segurança e CSP sem quebrar a página.</li><li>Gerar conteúdo a partir de dados e validar isso no CI.</li></ul>
           </section>
         </article>
       </div>
 
       <nav class="case__pager" aria-label="Outros projetos">
-        <a href="home-lab.html"><span>← anterior</span><b>Home Lab em Raspberry Pi 4</b></a>
-        <a href="aws-ec2.html"><span>próximo →</span><b>Deploy na AWS EC2</b></a>
+        <a href="opsdesk-openshift.html"><span>← anterior</span><b>OpsDesk Lab no OpenShift</b></a>
+        <a href="home-lab.html"><span>próximo →</span><b>Home Lab DevOps no Raspberry Pi</b></a>
       </nav>
     </div>
   </main>

@@ -105,8 +105,8 @@
           </h1>
 
           <p class="hero__lead reveal">
-            <strong>DevOps Engineer Júnior</strong> na <strong>Central IT</strong>, operando a infraestrutura da
-            <strong>ATI</strong> com <strong>OpenShift</strong>, servidores Linux e ambiente <strong>multi-cloud</strong>.
+            <strong>DevOps Engineer Júnior</strong> na <strong>Central IT</strong>, trabalhando com
+            <strong>OpenShift</strong>, servidores Linux e ambiente <strong>multi-cloud</strong>.
           </p>
           <p class="hero__sub reveal">
             Também estudo Ciência da Computação e mantenho meu próprio home lab.
@@ -145,29 +145,18 @@
       </div>
     </section>
 
-    <!-- Stack: ciclo DevOps -->
+    <!-- Stack: etapas do ciclo DevOps -->
     <section class="section stack" id="stack" aria-labelledby="stack-title">
       <div class="container">
         <header class="section__head reveal">
           <p class="eyebrow">// 01 — stack</p>
-          <h2 class="section__title" id="stack-title">Minha stack no <span class="hl">ciclo DevOps</span></h2>
-          <p class="section__lead">Clique em cada etapa do loop para ver as ferramentas que uso e onde já apliquei cada uma.</p>
+          <h2 class="section__title" id="stack-title">Minha stack, <span class="hl">etapa por etapa</span></h2>
+          <p class="section__lead">Escolha uma etapa para ver as ferramentas que uso e onde já apliquei cada uma.</p>
         </header>
 
-        <div class="loop reveal">
-          <div class="loop__stage">
-            <svg class="loop__svg" id="loopSvg" viewBox="0 36 640 228" role="img" aria-label="Diagrama do ciclo DevOps em forma de infinito">
-              <path id="loopPath" class="loop__track" d="M320 150 C 380 52, 590 52, 590 150 C 590 248, 380 248, 320 150 C 260 52, 50 52, 50 150 C 50 248, 260 248, 320 150 Z"/>
-              <path class="loop__flow" d="M320 150 C 380 52, 590 52, 590 150 C 590 248, 380 248, 320 150 C 260 52, 50 52, 50 150 C 50 248, 260 248, 320 150 Z"/>
-              <text class="loop__side" x="150" y="155">DEV</text>
-              <text class="loop__side" x="490" y="155">OPS</text>
-              <g id="loopNodes"></g>
-            </svg>
-          </div>
-
-          <div class="loop__tabs" role="tablist" aria-label="Etapas do ciclo DevOps" id="loopTabs"></div>
-
-          <article class="loop__panel" id="loopPanel" role="tabpanel" aria-live="polite"></article>
+        <div class="phases reveal">
+          <div class="phases__nav" role="tablist" aria-label="Etapas do ciclo DevOps" aria-orientation="vertical" id="phaseTabs"></div>
+          <article class="phases__panel" id="phasePanel" role="tabpanel" aria-live="polite"></article>
         </div>
 
         <div class="marquee" aria-hidden="true">
@@ -179,16 +168,16 @@
     <!-- Projetos -->
     <section class="section projects" id="projetos" aria-labelledby="proj-title">
       <div class="container">
-        <header class="section__head reveal">
-          <p class="eyebrow">// 02 — projetos</p>
-          <h2 class="section__title" id="proj-title">Projetos que eu <span class="hl">coloquei no ar</span></h2>
-          <p class="section__lead">Cada um tem uma página com o desafio, a arquitetura, o que eu fiz e o que aprendi.</p>
+        <header class="section__head section__head--row reveal">
+          <div>
+            <p class="eyebrow">// 02 — projetos</p>
+            <h2 class="section__title" id="proj-title">Projetos que já <span class="hl">coloquei no ar</span></h2>
+          </div>
+          <a class="btn btn--ghost btn--sm" href="https://github.com/pdanilodev" target="_blank" rel="noopener"><svg class="ic"><use href="#i-github"/></svg> GitHub</a>
         </header>
 
-        <div class="projects__filters reveal" role="group" aria-label="Filtrar projetos" id="projFilters"></div>
-        <div class="projects__grid" id="projGrid"></div>
-        <div class="projects__more"><button class="btn btn--ghost" type="button" id="projMore" hidden>Carregar mais projetos</button>
-          <a class="btn btn--ghost" href="https://github.com/pdanilodev" target="_blank" rel="noopener"><svg class="ic"><use href="#i-github"/></svg> Ver meu GitHub</a></div>
+        <div class="projects__grid" id="projGrid" aria-live="polite"></div>
+        <div class="projects__more"><button class="btn btn--ghost" type="button" id="projMore" hidden>Carregar mais projetos</button></div>
       </div>
     </section>
 
@@ -197,116 +186,104 @@
       <div class="container">
         <header class="section__head reveal">
           <p class="eyebrow">// 03 — experiência</p>
-          <h2 class="section__title" id="journey-title">Experiência <span class="hl">em produção</span></h2>
-          <p class="section__lead">Infraestrutura de verdade: usuário real, servidor real e problema real.</p>
+          <h2 class="section__title" id="journey-title">Onde eu <span class="hl">opero infraestrutura</span></h2>
         </header>
 
-        <div class="xp">
-          <article class="job job--current reveal">
-            <header class="job__head">
-              <div class="job__logo" aria-hidden="true"><svg class="ic"><use href="#i-stack"/></svg></div>
-              <div>
-                <p class="job__kind"><span class="tag tag--run">atual</span> emprego · alocado na ATI</p>
-                <h3>DevOps Engineer Júnior</h3>
-                <p class="job__org">Central IT · ATI — Agência Estadual de Tecnologia da Informação</p>
-              </div>
-            </header>
-            <div class="job__body job__body--split">
-              <div>
-                <p>Faço parte do time que sustenta a infraestrutura da ATI: um data center com servidores que atendem <b>mais de 128 órgãos públicos</b>. Aqui, disponibilidade significa serviço público funcionando.</p>
-                <ul class="job__list">
-                  <li><b>OpenShift:</b> cuido da plataforma OpenShift, acompanhando a saúde do cluster e dos workloads que rodam nele.</li>
-                  <li><b>Monitoramento:</b> acompanho servidores e serviços para identificar problemas antes que afetem os órgãos atendidos.</li>
-                  <li><b>Servidores:</b> administração de servidores Ubuntu Linux no data center.</li>
-                  <li><b>Multi-cloud:</b> atuo num ambiente que combina Azure, AWS e GCP.</li>
-                </ul>
-              </div>
-              <ul class="job__stats">
-                <li><b>128+</b><span>órgãos públicos atendidos</span></li>
-                <li><b>3</b><span>clouds: Azure, AWS e GCP</span></li>
-                <li><b>OpenShift</b><span>plataforma de containers</span></li>
+        <ol class="timeline">
+          <li class="tl tl--current reveal">
+            <div class="tl__when"><span class="tl__date">hoje</span><span class="tl__dot" aria-hidden="true"></span></div>
+            <article class="tl__card">
+              <header class="tl__head">
+                <div>
+                  <p class="tl__kind"><span class="tag tag--live">● atual</span> emprego</p>
+                  <h3>DevOps Engineer Júnior</h3>
+                  <p class="tl__org">Central IT</p>
+                </div>
+                <div class="tl__logo" aria-hidden="true"><svg class="ic"><use href="#i-stack"/></svg></div>
+              </header>
+              <ul class="tl__list">
+                <li><b>OpenShift:</b> cuido da plataforma, acompanhando a saúde do cluster e dos workloads.</li>
+                <li><b>Monitoramento:</b> acompanho servidores e serviços para agir antes que o problema chegue ao usuário.</li>
+                <li><b>Servidores:</b> administração de servidores Ubuntu Linux.</li>
+                <li><b>Multi-cloud:</b> ambiente com Azure, AWS e GCP.</li>
               </ul>
-            </div>
-            <div class="job__foot">
-              <ul class="chips"><li>OpenShift</li><li>Kubernetes</li><li>Ubuntu Linux</li><li>Azure</li><li>AWS</li><li>GCP</li><li>Monitoramento</li><li>Data center</li></ul>
-            </div>
-          </article>
-          <article class="job reveal">
-            <header class="job__head">
-              <div class="job__logo" aria-hidden="true"><svg class="ic"><use href="#i-terminal"/></svg></div>
-              <div>
-                <p class="job__kind"><span class="tag tag--run">em operação</span> projeto pessoal contínuo</p>
-                <h3>Home Lab · Servidor próprio</h3>
-                <p class="job__org">Raspberry Pi 4 · Linux · CasaOS · Docker</p>
-              </div>
-            </header>
-            <div class="job__body">
-              <p>Mantenho um servidor doméstico rodando aplicações containerizadas. Sou o "time de plantão" dele: se cai, sou eu que resolvo.</p>
-              <ul class="job__list">
-                <li><b>Operação:</b> deploy e manutenção de aplicações em containers no Raspberry Pi 4.</li>
-                <li><b>Confiabilidade:</b> responsável por atualizações, backup e estabilidade do ambiente.</li>
-                <li><b>Administração:</b> configuração do sistema Linux e do CasaOS como plataforma de hospedagem.</li>
+              <ul class="tl__tech">
+                <li><span class="ti" style="-webkit-mask-image:url(assets/icons/openshift.svg);mask-image:url(assets/icons/openshift.svg)"></span>OpenShift</li>
+                <li><span class="ti" style="-webkit-mask-image:url(assets/icons/ubuntu.svg);mask-image:url(assets/icons/ubuntu.svg)"></span>Ubuntu</li>
+                <li><span class="ti" style="-webkit-mask-image:url(assets/icons/azure.svg);mask-image:url(assets/icons/azure.svg)"></span>Azure</li>
+                <li><span class="ti" style="-webkit-mask-image:url(assets/icons/amazonwebservices.svg);mask-image:url(assets/icons/amazonwebservices.svg)"></span>AWS</li>
+                <li><span class="ti" style="-webkit-mask-image:url(assets/icons/googlecloud.svg);mask-image:url(assets/icons/googlecloud.svg)"></span>GCP</li>
               </ul>
-              <ul class="chips"><li>Linux</li><li>Docker</li><li>CasaOS</li><li>Backup</li><li>Sysadmin</li></ul>
-            </div>
-          </article>
+            </article>
+          </li>
 
-          <article class="job reveal">
-            <header class="job__head">
-              <div class="job__logo" aria-hidden="true"><svg class="ic"><use href="#i-shield"/></svg></div>
-              <div>
-                <p class="job__kind"><span class="tag">mai 2024 – jan 2025</span> estágio · 9 meses</p>
-                <h3>Estagiário de Tecnologia</h3>
-                <p class="job__org">Prefeitura do Paulista · SEDURTMA</p>
-              </div>
-            </header>
-            <div class="job__body">
-              <p>Meu primeiro contato com infraestrutura de verdade: equipamentos e ambientes usados por pessoas todos os dias.</p>
-              <ul class="job__list">
-                <li><b>Suporte e troubleshooting:</b> configuração, manutenção e resolução de problemas em equipamentos e ambientes de laboratório.</li>
-                <li><b>Documentação:</b> organização e padronização de processos técnicos, garantindo continuidade das rotinas — a mesma ideia dos runbooks em DevOps.</li>
+          <li class="tl reveal">
+            <div class="tl__when"><span class="tl__date">contínuo</span><span class="tl__dot" aria-hidden="true"></span></div>
+            <article class="tl__card">
+              <header class="tl__head">
+                <div>
+                  <p class="tl__kind"><span class="tag">em operação</span> projeto pessoal</p>
+                  <h3>Home Lab DevOps</h3>
+                  <p class="tl__org">Raspberry Pi 4</p>
+                </div>
+                <div class="tl__logo" aria-hidden="true"><svg class="ic"><use href="#i-terminal"/></svg></div>
+              </header>
+              <ul class="tl__list">
+                <li>Cluster Kubernetes com 5 pods Nginx monitorados pelo Grafana.</li>
+                <li>Observabilidade com Prometheus, Node Exporter e Grafana, tudo em containers.</li>
+                <li>Atualizações, backup e estabilidade do ambiente por minha conta.</li>
               </ul>
-              <ul class="chips"><li>Infraestrutura de TI</li><li>Troubleshooting</li><li>Documentação</li><li>Padronização</li></ul>
-            </div>
-          </article>
-        </div>
+              <a class="tl__link" href="projects/home-lab.html">ver o case do home lab →</a>
+            </article>
+          </li>
+
+          <li class="tl reveal">
+            <div class="tl__when"><span class="tl__date">2024 – 2025</span><span class="tl__dot" aria-hidden="true"></span></div>
+            <article class="tl__card">
+              <header class="tl__head">
+                <div>
+                  <p class="tl__kind"><span class="tag">mai 2024 – jan 2025</span> estágio</p>
+                  <h3>Estagiário de Tecnologia</h3>
+                  <p class="tl__org">Prefeitura do Paulista · SEDURTMA</p>
+                </div>
+                <div class="tl__logo" aria-hidden="true"><svg class="ic"><use href="#i-shield"/></svg></div>
+              </header>
+              <ul class="tl__list">
+                <li>Suporte de infraestrutura de TI: configuração, manutenção e resolução de problemas em equipamentos e laboratórios.</li>
+                <li>Organização e documentação de processos técnicos, garantindo continuidade e padronização das rotinas.</li>
+              </ul>
+            </article>
+          </li>
+        </ol>
 
         <div class="edu">
-          <h3 class="certs__title reveal"><svg class="ic"><use href="#i-cert"/></svg> Formação</h3>
-          <ol class="pipeline pipeline--compact">
-            <li class="stage stage--done reveal">
-              <div class="stage__status"><svg class="ic"><use href="#i-check"/></svg></div>
-              <div class="stage__card">
-                <p class="stage__job">job: <b>ensino-medio</b> <span class="tag">passed</span></p>
-                <h3>SESI Paulista</h3>
-                <p class="stage__time">02/2023 – 12/2025</p>
+          <div class="edu__col">
+            <h3 class="edu__title reveal"><svg class="ic"><use href="#i-cert"/></svg> Formação</h3>
+            <article class="degree degree--current reveal">
+              <p class="degree__kind"><span class="tag tag--run">cursando</span> bacharelado</p>
+              <h4>Ciência da Computação</h4>
+              <p class="degree__org">UniFBV</p>
+              <div class="degree__bar" data-start="2026-07" data-end="2030-07" role="img" aria-label="Progresso do curso">
+                <span class="degree__fill"></span>
               </div>
-            </li>
-            <li class="stage stage--running reveal">
-              <div class="stage__status"><span class="spinner" aria-hidden="true"></span></div>
-              <div class="stage__card">
-                <p class="stage__job">job: <b>graduacao</b> <span class="tag tag--run">running</span></p>
-                <h3>UniFBV · Ciência da Computação</h3>
-                <p class="stage__time">07/2026 – 07/2030</p>
-              </div>
-            </li>
-            <li class="stage stage--pending reveal">
-              <div class="stage__status"><span class="pending" aria-hidden="true"></span></div>
-              <div class="stage__card stage__card--cta">
-                <p class="stage__job">job: <b>proximo-nivel</b> <span class="tag">planejado</span></p>
-                <h3>Especialização em DevSecOps</h3>
-                <a class="btn btn--primary btn--sm" href="#contato">Vamos conversar <svg class="ic"><use href="#i-arrow"/></svg></a>
-              </div>
-            </li>
-          </ol>
+              <p class="degree__dates"><span>jul 2026</span><span class="degree__pct" id="degreePct"></span><span>jul 2030</span></p>
+            </article>
+            <article class="degree reveal">
+              <p class="degree__kind"><span class="tag">concluído</span> ensino médio</p>
+              <h4>SESI Paulista</h4>
+              <p class="degree__dates"><span>fev 2023 – dez 2025</span></p>
+            </article>
+          </div>
 
-          <ul class="certs__grid">
-            <li class="cert reveal"><span class="cert__org">Rocketseat</span><span class="cert__name">Containers com Docker e Docker Compose</span></li>
-            <li class="cert reveal"><span class="cert__org">Rocketseat</span><span class="cert__name">DevOps Culture Fundamentals</span></li>
-            <li class="cert reveal"><span class="cert__org">Udemy</span><span class="cert__name">Python para DevOps</span></li>
-            <li class="cert reveal"><span class="cert__org">Rocketseat</span><span class="cert__name">UX/UI Design com Figma</span></li>
-            <li class="cert reveal"><span class="cert__org">Meta</span><span class="cert__name">Introduction to Front-End Development</span></li>
-          </ul>
+          <div class="edu__col">
+            <h3 class="edu__title reveal"><svg class="ic"><use href="#i-check"/></svg> Cursos e certificações</h3>
+            <ul class="courses">
+              <li class="course reveal"><span class="course__badge">RS</span><div><b>Containers com Docker e Docker Compose</b><span>Rocketseat</span></div></li>
+              <li class="course reveal"><span class="course__badge">RS</span><div><b>DevOps Culture Fundamentals</b><span>Rocketseat</span></div></li>
+              <li class="course reveal"><span class="course__badge">UD</span><div><b>Python para DevOps</b><span>Udemy</span></div></li>
+              <li class="course reveal"><span class="course__badge">M</span><div><b>Introduction to Front-End Development</b><span>Meta</span></div></li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
@@ -339,9 +316,9 @@
         </header>
 
         <div class="about__text reveal">
-          <p>Sou de <b>Paulista, Pernambuco</b>, e hoje trabalho como <b>DevOps Engineer Júnior na Central IT</b>, alocado na ATI. Meu dia a dia é OpenShift, servidores Ubuntu, monitoramento e um ambiente multi-cloud com Azure, AWS e GCP.</p>
-          <p>Comecei no suporte de infraestrutura num estágio na Prefeitura do Paulista e foi ali que entendi que gosto mesmo é do que fica <em>por baixo</em> das aplicações. Fora do trabalho, estudo <b>Ciência da Computação</b> e mantenho um <b>Raspberry Pi 4</b> como servidor pessoal.</p>
-          <p>Meu objetivo é crescer na interseção entre <b>DevOps e segurança da informação</b>, aprofundando em compliance de TI, PCI DSS e observabilidade. Levo disciplina e organização a sério: processo documentado é processo que não quebra.</p>
+          <p>Sou de <b>Paulista, Pernambuco</b>, e hoje trabalho como <b>DevOps Engineer Júnior na Central IT</b>. Meu dia a dia é OpenShift, servidores Ubuntu, monitoramento e um ambiente multi-cloud com Azure, AWS e GCP.</p>
+          <p>Comecei no suporte de infraestrutura num estágio na Prefeitura do Paulista e foi ali que entendi que gosto mesmo é do que fica <em>por baixo</em> das aplicações. Fora do trabalho, estudo <b>Ciência da Computação</b> e mantenho um <b>home lab</b> no Raspberry Pi com Kubernetes, Prometheus e Grafana.</p>
+          <p>Meu objetivo é crescer na interseção entre <b>DevOps e segurança da informação</b>, aprofundando em compliance de TI, PCI DSS e observabilidade.</p>
         </div>
 
         <aside class="term reveal" aria-label="Resumo em formato de configuração">

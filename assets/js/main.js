@@ -99,6 +99,8 @@
     ["raspberrypi", "Raspberry Pi"],
     ["openshift", "OpenShift"],
     ["ubuntu", "Ubuntu"],
+    ["terraform", "Terraform"],
+    ["prometheus", "Prometheus"],
     ["googlecloud", "GCP"],
     ["grafana", "Grafana"],
     ["vercel", "Vercel"],
@@ -111,7 +113,6 @@
     ["nextjs", "Next.js"],
     ["nodejs", "Node.js"],
     ["dotnetcore", "ASP.NET"],
-    ["figma", "Figma"],
   ];
   const track = $("#marquee");
   const tiles = TOOLS.map(([icon, name]) => `<div class="tool"><span class="ti" style="-webkit-mask-image:url(assets/icons/${icon}.svg);mask-image:url(assets/icons/${icon}.svg)"></span><span>${name}</span></div>`).join("");
@@ -120,150 +121,137 @@
   /* ---------- Utilidades ---------- */
   const esc = (s) => String(s).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
   const icon = (name, label) => `<span class="ti" role="img" aria-label="${esc(label || name)}" style="-webkit-mask-image:url(assets/icons/${name}.svg);mask-image:url(assets/icons/${name}.svg)"></span>`;
-  const SVG_NS = "http://www.w3.org/2000/svg";
 
-  /* ---------- Ciclo DevOps ---------- */
+  /* ---------- Stack por etapa do ciclo DevOps ---------- */
   const PHASES = [
-    { id: "release", label: "release", side: "ops", title: "Release", desc: "Empacotar e versionar o que vai para produção.",
+    { id: "plan", group: "dev", title: "Plan", desc: "Organizar o trabalho e documentar processos.",
+      tools: [["git", "Git"], ["github", "GitHub"]],
+      used: ["Documentação e padronização de rotinas técnicas no estágio", "Contratos de operação e roteiros de estudo no OpsDesk Lab"] },
+    { id: "code", group: "dev", title: "Code", desc: "Automatizar tarefas e descrever infraestrutura como código.",
+      tools: [["python", "Python"], ["bash", "Bash"], ["terraform", "Terraform"], ["yaml", "YAML"]],
+      used: ["APIs em Python com FastAPI (home lab e pipeline DevSecOps)", "Infraestrutura AWS em Terraform: VPC, subnet, security group e EC2", "Manifests YAML para Kubernetes e OpenShift"] },
+    { id: "build", group: "dev", title: "Build", desc: "Transformar código em artefatos que rodam em qualquer lugar.",
+      tools: [["docker", "Docker"], ["nginx", "Nginx"]],
+      used: ["Imagens Docker e Docker Compose em todos os projetos", "Stack de observabilidade inteira em containers no Raspberry Pi", "Imagem multi-arch (amd64/arm64) deste site"] },
+    { id: "test", group: "dev", title: "Test", desc: "Garantir que nada quebrado chega em produção.",
+      tools: [["pytest", "Pytest"], ["githubactions", "GitHub Actions"]],
+      used: ["Pytest e Ruff como portões da pipeline da API", "Lint de HTML, CSS e JS e smoke test do container neste site"] },
+    { id: "release", group: "ops", title: "Release", desc: "Empacotar, versionar e publicar o que vai para produção.",
       tools: [["githubactions", "GitHub Actions"], ["jenkins", "Jenkins"], ["github", "GHCR"]],
-      used: ["Imagem Docker multi-arch publicada no GHCR a cada push deste portfólio", "Jenkins no currículo de ferramentas de CI/CD"] },
-    { id: "deploy", label: "deploy", side: "ops", title: "Deploy", desc: "Colocar a aplicação no ar, de forma repetível.",
-      tools: [["openshift", "OpenShift"], ["kubernetes", "Kubernetes"], ["azure", "Azure"], ["amazonwebservices", "AWS"], ["googlecloud", "GCP"], ["vercel", "Vercel"]],
-      used: ["Workloads em OpenShift no data center da ATI (Central IT)", "Ambiente multi-cloud com Azure, AWS e GCP no trabalho", "Projetos: deploy na EC2, cluster Kubernetes e este site na Vercel"] },
-    { id: "operate", label: "operate", side: "ops", title: "Operate", desc: "Manter servidores, redes e serviços de pé.",
-      tools: [["ubuntu", "Ubuntu"], ["openshift", "OpenShift"], ["linux", "Linux"], ["raspberrypi", "Raspberry Pi"], ["nginx", "Nginx"]],
-      used: ["Servidores Ubuntu Linux e plataforma OpenShift na ATI, atendendo 128+ órgãos públicos", "Home lab com atualizações, backup e estabilidade", "Base de redes: TCP/IP, DNS, DHCP, VLANs e VPN"] },
-    { id: "monitor", label: "monitor", side: "ops", title: "Monitor", desc: "Saber que algo quebrou antes do usuário.",
-      tools: [["grafana", "Grafana"],
-    ["vercel", "Vercel"],
-    ["elasticsearch", "Elastic"], ["elasticsearch", "Elastic"], ["kibana", "Kibana"]],
-      used: ["Monitoramento de servidores e serviços no trabalho (Central IT / ATI)", "Disponibilidade e desempenho do servidor no projeto da EC2", "Health checks (/healthz) no container deste site", "Aprofundando: Grafana e Elastic/Kibana"] },
-    { id: "plan", label: "plan", side: "dev", title: "Plan", desc: "Organizar o trabalho e documentar processos.",
-      tools: [["git", "Git"], ["github", "GitHub"], ["figma", "Figma"]],
-      used: ["Documentação e padronização de rotinas técnicas no estágio", "Prototipação em Figma (certificação UX/UI · Rocketseat)"] },
-    { id: "code", label: "code", side: "dev", title: "Code", desc: "Automatizar tarefas e descrever infraestrutura como código.",
-      tools: [["python", "Python"], ["bash", "Bash"], ["yaml", "YAML"], ["java", "Java"]],
-      used: ["Automação com Python e Bash/Zsh", "Manifests YAML para Kubernetes e pipelines", "Curso Python para DevOps (Udemy)"] },
-    { id: "build", label: "build", side: "dev", title: "Build", desc: "Transformar código em artefatos que rodam em qualquer lugar.",
-      tools: [["docker", "Docker"], ["nodejs", "Node.js"], ["dotnetcore", "ASP.NET Core"]],
-      used: ["Imagens Docker e Docker Compose (curso Rocketseat)", "Dockerfile deste site com Nginx Alpine", "APIs REST com Node.js e ASP.NET Core"] },
-    { id: "test", label: "test", side: "dev", title: "Test", desc: "Garantir que nada quebrado chega em produção.",
-      tools: [["githubactions", "GitHub Actions"], ["docker", "Docker"]],
-      used: ["CI deste site: html-validate, stylelint e eslint", "Smoke test do container: /healthz, página inicial e 404"] },
+      used: ["Imagens publicadas no GHCR a cada push aprovado", "Jenkinsfile no projeto Flask + MySQL"] },
+    { id: "deploy", group: "ops", title: "Deploy", desc: "Colocar a aplicação no ar, de forma repetível.",
+      tools: [["openshift", "OpenShift"], ["kubernetes", "Kubernetes"], ["terraform", "Terraform"], ["amazonwebservices", "AWS"], ["azure", "Azure"], ["googlecloud", "GCP"]],
+      used: ["OpenShift no trabalho, num ambiente multi-cloud (Azure, AWS e GCP)", "5 pods Nginx no Kubernetes do home lab", "Aplicação em produção numa instância EC2"] },
+    { id: "operate", group: "ops", title: "Operate", desc: "Manter servidores, redes e serviços de pé.",
+      tools: [["ubuntu", "Ubuntu"], ["linux", "Linux"], ["raspberrypi", "Raspberry Pi"], ["openshift", "OpenShift"]],
+      used: ["Administração de servidores Ubuntu Linux no trabalho", "Home lab com atualizações, backup e estabilidade", "Base de redes: TCP/IP, DNS, DHCP, VLANs e VPN"] },
+    { id: "monitor", group: "ops", title: "Monitor", desc: "Saber que algo quebrou antes do usuário.",
+      tools: [["prometheus", "Prometheus"], ["grafana", "Grafana"], ["elasticsearch", "Elastic"]],
+      used: ["Monitoramento de servidores e serviços no trabalho", "Prometheus + Node Exporter + Grafana no Raspberry Pi", "Latência p95, taxa de erro e temperatura em dashboards"] },
+    { id: "secure", group: "sec", title: "Secure", desc: "Segurança em todas as etapas — onde quero me especializar.",
+      tools: [["docker", "Trivy"], ["nginx", "Headers HTTP"], ["linux", "Firewall"]],
+      chips: ["Trivy", "CSP e HSTS", "Firewall", "VPN", "Nmap", "Wireshark", "tcpdump", "PCI DSS (estudando)"],
+      used: ["Scan de vulnerabilidades com Trivy antes de publicar imagens", "Headers de segurança e Content-Security-Policy neste site", "Segredos e tfstate fora do Git nos projetos de IaC"] },
   ];
-  const SEC = { id: "sec", label: "sec", title: "Security (DevSecOps)", desc: "Segurança em todas as etapas — onde quero me especializar.",
-    tools: [["linux", "Firewall"], ["nginx", "Headers HTTP"]],
-    chips: ["Firewall", "VPN", "Nmap", "Wireshark", "tcpdump", "CSP", "PCI DSS (estudando)"],
-    used: ["Ferramentas de análise de rede: Wireshark, tcpdump e Nmap", "Headers de segurança e Content-Security-Policy neste site", "Estudando compliance de TI e PCI DSS"] };
-  const ALL_PHASES = [...PHASES, SEC];
-
-  const loopNodes = $("#loopNodes");
-  const loopPath = $("#loopPath");
-  const loopTabs = $("#loopTabs");
-  const loopPanel = $("#loopPanel");
-
-  function renderPanel(p) {
-    const chips = p.chips ? `<ul class="chips">${p.chips.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>` : "";
-    loopPanel.innerHTML = `
-      <p class="loop__phase">fase: <b>${esc(p.label)}</b></p>
-      <h3>${esc(p.title)}</h3>
-      <p class="loop__desc">${esc(p.desc)}</p>
-      ${p.chips ? chips : `<ul class="loop__tools">${p.tools.map(([i, n]) => `<li>${icon(i, n)}<span>${esc(n)}</span></li>`).join("")}</ul>`}
-      <h4>// onde já usei</h4>
-      <ul class="loop__used">${p.used.map((u) => `<li>${esc(u)}</li>`).join("")}</ul>`;
-  }
+  const GROUPS = { dev: "Dev", ops: "Ops", sec: "Sec" };
+  const phaseTabs = $("#phaseTabs");
+  const phasePanel = $("#phasePanel");
 
   function selectPhase(id, focus) {
-    const p = ALL_PHASES.find((x) => x.id === id);
+    const p = PHASES.find((x) => x.id === id);
     if (!p) return;
-    $$(".loop__node", loopNodes).forEach((n) => n.classList.toggle("is-active", n.dataset.id === id));
-    $$(".loop__tab", loopTabs).forEach((t) => {
+    $$(".phase", phaseTabs).forEach((t) => {
       const on = t.dataset.id === id;
       t.classList.toggle("is-active", on);
       t.setAttribute("aria-selected", on ? "true" : "false");
       t.tabIndex = on ? 0 : -1;
       if (on && focus) t.focus();
     });
-    renderPanel(p);
+    const n = PHASES.indexOf(p) + 1;
+    phasePanel.innerHTML = `
+      <p class="phases__step">${String(n).padStart(2, "0")} / ${String(PHASES.length).padStart(2, "0")} · ${esc(GROUPS[p.group])}</p>
+      <h3>${esc(p.title)}</h3>
+      <p class="phases__desc">${esc(p.desc)}</p>
+      <div class="phases__cols">
+        <div>
+          <h4>// ferramentas</h4>
+          ${p.chips
+            ? `<ul class="chips">${p.chips.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>`
+            : `<ul class="phases__tools">${p.tools.map(([i, nm]) => `<li>${icon(i, nm)}<span>${esc(nm)}</span></li>`).join("")}</ul>`}
+        </div>
+        <div>
+          <h4>// onde já usei</h4>
+          <ul class="phases__used">${p.used.map((u) => `<li>${esc(u)}</li>`).join("")}</ul>
+        </div>
+      </div>`;
   }
 
-  if (loopPath) {
-    const len = loopPath.getTotalLength();
-    const nodeSvg = (p, x, y, w) => {
-      const g = document.createElementNS(SVG_NS, "g");
-      g.setAttribute("class", `loop__node loop__node--${p.side || "sec"}`);
-      g.dataset.id = p.id;
-      g.innerHTML = `<rect x="${x - w / 2}" y="${y - 14}" width="${w}" height="28"/><text x="${x}" y="${y + 5}">${esc(p.label)}</text>`;
-      g.addEventListener("click", () => selectPhase(p.id));
-      return g;
-    };
+  if (phaseTabs) {
+    let html = "";
+    let last = "";
     PHASES.forEach((p, i) => {
-      const pt = loopPath.getPointAtLength(((i + 0.5) / PHASES.length) * len);
-      loopNodes.appendChild(nodeSvg(p, pt.x, pt.y, 86));
+      if (p.group !== last) { html += `<span class="phases__group" aria-hidden="true">${esc(GROUPS[p.group])}</span>`; last = p.group; }
+      html += `<button class="phase" type="button" role="tab" data-id="${p.id}" aria-controls="phasePanel"><span class="phase__n">${String(i + 1).padStart(2, "0")}</span>${esc(p.title)}</button>`;
     });
-    loopNodes.appendChild(nodeSvg(SEC, 320, 150, 54));
-
-    loopTabs.innerHTML = ALL_PHASES.map((p) =>
-      `<button class="loop__tab" type="button" role="tab" data-id="${p.id}" aria-controls="loopPanel">${esc(p.label)}</button>`).join("");
-    loopTabs.addEventListener("click", (e) => { const b = e.target.closest(".loop__tab"); if (b) selectPhase(b.dataset.id); });
-    loopTabs.addEventListener("keydown", (e) => {
-      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-      const ids = ALL_PHASES.map((p) => p.id);
-      const cur = ids.indexOf($(".loop__tab.is-active", loopTabs).dataset.id);
-      const next = (cur + (e.key === "ArrowRight" ? 1 : -1) + ids.length) % ids.length;
-      selectPhase(ids[next], true);
+    phaseTabs.innerHTML = html;
+    phaseTabs.addEventListener("click", (e) => { const b = e.target.closest(".phase"); if (b) selectPhase(b.dataset.id); });
+    phaseTabs.addEventListener("keydown", (e) => {
+      if (!["ArrowDown", "ArrowUp", "ArrowRight", "ArrowLeft"].includes(e.key)) return;
+      const ids = PHASES.map((p) => p.id);
+      const cur = ids.indexOf($(".phase.is-active", phaseTabs).dataset.id);
+      const step = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : -1;
+      selectPhase(ids[(cur + step + ids.length) % ids.length], true);
       e.preventDefault();
     });
     selectPhase("deploy");
   }
 
   /* ---------- Projetos (assets/data/projects.json → cards; cases em projects/<slug>.html) ---------- */
-  const CATS = [["all", "Todos"], ["cloud", "Cloud"], ["containers", "Containers"], ["infra", "Infra"], ["cicd", "CI/CD"]];
-  const PAGE = 4;
+  const PAGE = 3;
   const projGrid = $("#projGrid");
-  const projFilters = $("#projFilters");
   const projMore = $("#projMore");
   let projects = [];
-  let shown = PAGE;
-  let cat = "all";
+  let shown = PAGE * 2;
 
   function renderProjects() {
-    const list = projects.filter((p) => cat === "all" || p.cat === cat);
-    projGrid.innerHTML = list.slice(0, shown).map((p) => `
-      <article class="project${p.featured ? " project--self" : ""}">
-        <a class="project__link" href="projects/${esc(p.slug)}.html">
-          <div class="project__cover">
-            <span class="project__mark" aria-hidden="true">${esc(p.mark)}</span>
-            <ol class="flow">${p.arch.map((n, i) => `<li class="flow__node${i === Math.floor(p.arch.length / 2) ? " flow__node--hl" : ""}">${esc(n)}</li>`).join("")}</ol>
-            <ul class="project__icons">${p.icons.slice(0, 4).map(([i, n]) => `<li title="${esc(n)}">${icon(i, n)}</li>`).join("")}</ul>
+    projGrid.innerHTML = projects.slice(0, shown).map((p) => `
+      <article class="pcard${p.featured ? " pcard--featured" : ""}">
+        <a class="pcard__link" href="projects/${esc(p.slug)}.html">
+          <div class="pcard__cover">
+            <span class="pcard__mark" aria-hidden="true">${esc(p.mark)}</span>
+            <p class="pcard__name">${esc(p.card || p.title)}</p>
+            <ul class="pcard__icons">${p.icons.slice(0, 4).map(([i, n]) => `<li title="${esc(n)}">${icon(i, n)}</li>`).join("")}</ul>
           </div>
-          <div class="project__body">
-            <p class="project__cat">${esc(p.badge)} · ${esc((CATS.find((c) => c[0] === p.cat) || ["", ""])[1])}</p>
-            <h3>${esc(p.title)}</h3>
-            <p class="project__problem">${esc(p.summary)}</p>
-            <span class="project__cta btn btn--ghost btn--sm">Ver case <svg class="ic"><use href="#i-arrow"/></svg></span>
+          <div class="pcard__body">
+            <div>
+              <p class="pcard__cat">${esc(p.cat)}</p>
+              <h3>${esc(p.title)}</h3>
+              <p class="pcard__sum">${esc(p.summary)}</p>
+            </div>
+            <span class="pcard__cta">Ver case <svg class="ic"><use href="#i-arrow"/></svg></span>
           </div>
         </a>
       </article>`).join("");
-    projMore.hidden = list.length <= shown;
+    projMore.hidden = projects.length <= shown;
   }
 
   if (projGrid) {
-    projFilters.innerHTML = CATS.map(([id, name], i) =>
-      `<button class="filter${i === 0 ? " is-active" : ""}" type="button" data-cat="${id}" aria-pressed="${i === 0}">${esc(name)}</button>`).join("");
-    projFilters.addEventListener("click", (e) => {
-      const b = e.target.closest(".filter");
-      if (!b) return;
-      cat = b.dataset.cat;
-      shown = PAGE;
-      $$(".filter", projFilters).forEach((f) => { const on = f === b; f.classList.toggle("is-active", on); f.setAttribute("aria-pressed", on); });
-      renderProjects();
-    });
     projMore.addEventListener("click", () => { shown += PAGE; renderProjects(); });
     fetch("assets/data/projects.json")
       .then((r) => (r.ok ? r.json() : []))
       .then((data) => { projects = Array.isArray(data) ? data : []; renderProjects(); })
       .catch(() => { projGrid.innerHTML = `<p class="muted">Não foi possível carregar os projetos agora.</p>`; });
+  }
+
+  /* ---------- Progresso da graduação ---------- */
+  const bar = $(".degree__bar");
+  if (bar) {
+    const toDate = (s) => new Date(`${s}-01T00:00:00`);
+    const start = toDate(bar.dataset.start);
+    const end = toDate(bar.dataset.end);
+    const pct = Math.min(100, Math.max(0, ((Date.now() - start) / (end - start)) * 100));
+    $(".degree__fill", bar).style.width = `${Math.max(pct, 2)}%`;
+    $("#degreePct").textContent = `${Math.round(pct)}% concluído`;
   }
 
   /* ---------- Publicações do LinkedIn (assets/data/posts.json) ---------- */

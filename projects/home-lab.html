@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>Home Lab em Raspberry Pi 4 · Pablo Danilo</title>
-  <meta name="description" content="Servidor doméstico com Linux, CasaOS e aplicações em containers."/>
+  <title>Home Lab DevOps no Raspberry Pi · Pablo Danilo</title>
+  <meta name="description" content="Raspberry Pi 4 com Kubernetes, Docker, Prometheus e Grafana."/>
   <meta name="theme-color" content="#1F4FFF"/>
   <meta property="og:type" content="article"/>
-  <meta property="og:title" content="Home Lab em Raspberry Pi 4 · Pablo Danilo"/>
-  <meta property="og:description" content="Servidor doméstico com Linux, CasaOS e aplicações em containers."/>
+  <meta property="og:title" content="Home Lab DevOps no Raspberry Pi · Pablo Danilo"/>
+  <meta property="og:description" content="Raspberry Pi 4 com Kubernetes, Docker, Prometheus e Grafana."/>
   <meta property="og:image" content="../assets/img/og.jpg"/>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg"/>
   <link rel="preload" href="../assets/fonts/pixelify-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin/>
@@ -63,49 +63,60 @@
     <div class="container">
       <a class="case__back" href="../index.html#projetos">← voltar aos projetos</a>
       <p class="case__badge">Em operação</p>
-      <h1 class="case__title"><mark>Home Lab</mark> em Raspberry Pi 4</h1>
-      <p class="case__subtitle">Meu próprio servidor, administrado de ponta a ponta</p>
-      <ul class="case__icons"><li title="Raspberry Pi"><span class="ti" role="img" aria-label="Raspberry Pi" style="-webkit-mask-image:url(../assets/icons/raspberrypi.svg);mask-image:url(../assets/icons/raspberrypi.svg)"></span></li><li title="Linux"><span class="ti" role="img" aria-label="Linux" style="-webkit-mask-image:url(../assets/icons/linux.svg);mask-image:url(../assets/icons/linux.svg)"></span></li><li title="Docker"><span class="ti" role="img" aria-label="Docker" style="-webkit-mask-image:url(../assets/icons/docker.svg);mask-image:url(../assets/icons/docker.svg)"></span></li></ul>
+      <h1 class="case__title"><mark>Home Lab</mark> DevOps no Raspberry Pi</h1>
+      <p class="case__subtitle">Kubernetes, containers e observabilidade rodando no meu próprio servidor</p>
+      <ul class="case__icons"><li title="Raspberry Pi"><span class="ti" role="img" aria-label="Raspberry Pi" style="-webkit-mask-image:url(../assets/icons/raspberrypi.svg);mask-image:url(../assets/icons/raspberrypi.svg)"></span></li><li title="Kubernetes"><span class="ti" role="img" aria-label="Kubernetes" style="-webkit-mask-image:url(../assets/icons/kubernetes.svg);mask-image:url(../assets/icons/kubernetes.svg)"></span></li><li title="Docker"><span class="ti" role="img" aria-label="Docker" style="-webkit-mask-image:url(../assets/icons/docker.svg);mask-image:url(../assets/icons/docker.svg)"></span></li><li title="Prometheus"><span class="ti" role="img" aria-label="Prometheus" style="-webkit-mask-image:url(../assets/icons/prometheus.svg);mask-image:url(../assets/icons/prometheus.svg)"></span></li><li title="Grafana"><span class="ti" role="img" aria-label="Grafana" style="-webkit-mask-image:url(../assets/icons/grafana.svg);mask-image:url(../assets/icons/grafana.svg)"></span></li></ul>
 
-      <div class="case__cover">
+      <div class="case__cover case__cover--blue">
         <span class="project__mark" aria-hidden="true">Pi 4</span>
-        <ol class="flow"><li class="flow__node">rede local</li><li class="flow__node">raspberry pi 4</li><li class="flow__node flow__node--hl">linux + casaos</li><li class="flow__node">docker</li><li class="flow__node">apps</li></ol>
+        <ol class="flow"><li class="flow__node">raspberry pi 4</li><li class="flow__node">kubernetes</li><li class="flow__node flow__node--hl">5 pods nginx</li><li class="flow__node">prometheus</li><li class="flow__node">grafana</li></ol>
       </div>
 
       <div class="case__layout">
         <nav class="case__toc" aria-label="Nesta página">
           <p>nesta página</p>
-          <ol><li><a href="#desafio">O desafio</a></li><li><a href="#arquitetura">Arquitetura</a></li><li><a href="#o-que-fiz">O que eu fiz</a></li><li><a href="#aprendizados">O que aprendi</a></li><li><a href="#proximos">Próximos passos</a></li></ol>
-          
+          <ol><li><a href="#motivacao">A motivação</a></li><li><a href="#o-que-roda">O que roda no lab</a></li><li><a href="#arquitetura">Arquitetura</a></li><li><a href="#consultas">Consultas que eu uso no Grafana</a></li><li><a href="#aprendizados">O que aprendi</a></li><li><a href="#proximos">Próximos passos</a></li></ol>
+          <div class="case__links"><a class="btn btn--ghost btn--sm" href="https://github.com/pdanilodev/raspberry-pi-observability" target="_blank" rel="noopener">Observabilidade no Pi <svg class="ic"><use href="#i-external"/></svg></a><a class="btn btn--ghost btn--sm" href="https://github.com/pdanilodev/homelab-raspberry-devops" target="_blank" rel="noopener">Repositório do lab <svg class="ic"><use href="#i-external"/></svg></a></div>
         </nav>
         <article class="case__body">
-          <section id="desafio" class="case__section">
-            <h2>O desafio</h2>
-            <p>Ter um ambiente próprio para hospedar aplicações e praticar operação de verdade: se algo para, sou eu que resolvo.</p>
+          <section id="motivacao" class="case__section">
+            <h2>A motivação</h2>
+            <p>Eu queria um lugar para errar à vontade. O home lab é onde eu testo Linux, containers, Kubernetes, CI/CD e monitoramento antes de levar qualquer coisa para um ambiente sério. É o projeto em que eu mais faço coisa — e onde aprendo a operar, não só a subir.</p>
+          </section>
+          <section id="o-que-roda" class="case__section">
+            <h2>O que roda no lab</h2>
+            <ul class="case__list"><li><b>Kubernetes:</b> subi 5 pods com Nginx no cluster do Raspberry Pi e acompanho todos eles pelo Grafana.</li><li><b>Observabilidade:</b> uma API em Python (FastAPI) expõe métricas em /metrics — requisições, latência, erros e temperatura da CPU — coletadas pelo Prometheus a cada 5 segundos.</li><li><b>Métricas do sistema:</b> o Node Exporter entrega CPU, memória, disco e rede do Pi para o mesmo Prometheus.</li><li><b>Containers:</b> tudo sobe com Docker e Docker Compose, e o CasaOS ajuda a gerenciar os apps do servidor.</li></ul>
           </section>
           <section id="arquitetura" class="case__section">
             <h2>Arquitetura</h2>
-            <div class="case__flow"><ol class="flow"><li class="flow__node">rede local</li><li class="flow__node">raspberry pi 4</li><li class="flow__node flow__node--hl">linux + casaos</li><li class="flow__node">docker</li><li class="flow__node">apps</li></ol></div>
-            <p>Um Raspberry Pi 4 na rede local roda Linux com CasaOS como camada de gerenciamento, e as aplicações rodam em containers Docker.</p>
+            <div class="case__flow"><ol class="flow"><li class="flow__node">raspberry pi 4</li><li class="flow__node">kubernetes</li><li class="flow__node flow__node--hl">5 pods nginx</li><li class="flow__node">prometheus</li><li class="flow__node">grafana</li></ol></div>
+            <pre class="case__tree"><code>raspberry-pi-observability/
+├── app/                 API FastAPI com /metrics
+├── prometheus.yml       scrape a cada 5s (app + node-exporter)
+└── docker-compose.yml   app · prometheus · node-exporter · grafana
+
+Grafana
+├── Node Exporter Full   dashboard 1860
+└── API                  req/s · erros 5xx · latência p95 · temperatura</code></pre>
           </section>
-          <section id="o-que-fiz" class="case__section">
-            <h2>O que eu fiz</h2>
-            <ul class="case__list"><li>Configurei o servidor doméstico em Raspberry Pi 4 rodando Linux.</li><li>Faço o deploy e a manutenção de aplicações containerizadas.</li><li>Cuido de atualizações, backup e estabilidade do ambiente.</li></ul>
+          <section id="consultas" class="case__section">
+            <h2>Consultas que eu uso no Grafana</h2>
+            <ul class="proofs"><li><svg class="ic"><use href="#i-check"/></svg><div><b>Requisições por segundo</b><span>sum(rate(http_requests_total[1m]))</span></div></li><li><svg class="ic"><use href="#i-check"/></svg><div><b>Taxa de erros 5xx</b><span>sum(rate(http_requests_total{status=&quot;5xx&quot;}[1m]))</span></div></li><li><svg class="ic"><use href="#i-check"/></svg><div><b>Latência p95</b><span>histogram_quantile(0.95, …http_request_duration_seconds_bucket…)</span></div></li><li><svg class="ic"><use href="#i-check"/></svg><div><b>Temperatura do Pi</b><span>pi_cpu_temp_celsius</span></div></li></ul>
           </section>
           <section id="aprendizados" class="case__section">
             <h2>O que aprendi</h2>
-            <ul class="case__list"><li>Rotina de manutenção: atualizar sem derrubar o que está rodando.</li><li>Backup só vale quando a restauração é testada.</li><li>Operar em hardware limitado (ARM) e escolher imagens compatíveis.</li></ul>
+            <ul class="case__list"><li>Monitorar desde o primeiro dia muda a forma como eu subo qualquer serviço.</li><li>Operar em hardware ARM limitado obriga a escolher bem imagens e recursos.</li><li>Manutenção de verdade: atualizações, backup e estabilidade do ambiente.</li></ul>
           </section>
           <section id="proximos" class="case__section">
             <h2>Próximos passos</h2>
-            <ul class="case__list"><li>Rodar este portfólio no Pi com k3s, usando a imagem do GHCR.</li><li>Painel de monitoramento com Grafana.</li></ul>
+            <ul class="case__list"><li>Alertas no Telegram.</li><li>cAdvisor para métricas por container.</li><li>Loki para centralizar os logs.</li></ul>
           </section>
         </article>
       </div>
 
       <nav class="case__pager" aria-label="Outros projetos">
-        <a href="kubernetes.html"><span>← anterior</span><b>Deploy em Kubernetes</b></a>
-        <a href="portfolio.html"><span>próximo →</span><b>Este portfólio</b></a>
+        <a href="portfolio.html"><span>← anterior</span><b>Este portfólio</b></a>
+        <a href="aws-ec2.html"><span>próximo →</span><b>Deploy e monitoramento na AWS</b></a>
       </nav>
     </div>
   </main>

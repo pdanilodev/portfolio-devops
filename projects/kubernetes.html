@@ -4,11 +4,11 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title>Deploy em Kubernetes · Pablo Danilo</title>
-  <meta name="description" content="Aplicação containerizada num cluster com Deployments e Services."/>
+  <meta name="description" content="Nginx em pods gerenciados por Deployments e expostos por Services."/>
   <meta name="theme-color" content="#1F4FFF"/>
   <meta property="og:type" content="article"/>
   <meta property="og:title" content="Deploy em Kubernetes · Pablo Danilo"/>
-  <meta property="og:description" content="Aplicação containerizada num cluster com Deployments e Services."/>
+  <meta property="og:description" content="Nginx em pods gerenciados por Deployments e expostos por Services."/>
   <meta property="og:image" content="../assets/img/og.jpg"/>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg"/>
   <link rel="preload" href="../assets/fonts/pixelify-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin/>
@@ -65,11 +65,11 @@
       <p class="case__badge">Projeto prático</p>
       <h1 class="case__title">Deploy em <mark>Kubernetes</mark></h1>
       <p class="case__subtitle">Orquestração declarativa com manifests YAML</p>
-      <ul class="case__icons"><li title="Kubernetes"><span class="ti" role="img" aria-label="Kubernetes" style="-webkit-mask-image:url(../assets/icons/kubernetes.svg);mask-image:url(../assets/icons/kubernetes.svg)"></span></li><li title="Docker"><span class="ti" role="img" aria-label="Docker" style="-webkit-mask-image:url(../assets/icons/docker.svg);mask-image:url(../assets/icons/docker.svg)"></span></li><li title="YAML"><span class="ti" role="img" aria-label="YAML" style="-webkit-mask-image:url(../assets/icons/yaml.svg);mask-image:url(../assets/icons/yaml.svg)"></span></li><li title="Linux"><span class="ti" role="img" aria-label="Linux" style="-webkit-mask-image:url(../assets/icons/linux.svg);mask-image:url(../assets/icons/linux.svg)"></span></li></ul>
+      <ul class="case__icons"><li title="Kubernetes"><span class="ti" role="img" aria-label="Kubernetes" style="-webkit-mask-image:url(../assets/icons/kubernetes.svg);mask-image:url(../assets/icons/kubernetes.svg)"></span></li><li title="Nginx"><span class="ti" role="img" aria-label="Nginx" style="-webkit-mask-image:url(../assets/icons/nginx.svg);mask-image:url(../assets/icons/nginx.svg)"></span></li><li title="Docker"><span class="ti" role="img" aria-label="Docker" style="-webkit-mask-image:url(../assets/icons/docker.svg);mask-image:url(../assets/icons/docker.svg)"></span></li><li title="YAML"><span class="ti" role="img" aria-label="YAML" style="-webkit-mask-image:url(../assets/icons/yaml.svg);mask-image:url(../assets/icons/yaml.svg)"></span></li></ul>
 
       <div class="case__cover">
         <span class="project__mark" aria-hidden="true">K8s</span>
-        <ol class="flow"><li class="flow__node">kubectl apply</li><li class="flow__node">deployment</li><li class="flow__node flow__node--hl">replicaset</li><li class="flow__node">pods ×N</li><li class="flow__node">service</li></ol>
+        <ol class="flow"><li class="flow__node">kubectl apply</li><li class="flow__node">deployment</li><li class="flow__node flow__node--hl">replicaset</li><li class="flow__node">pods nginx</li><li class="flow__node">service</li></ol>
       </div>
 
       <div class="case__layout">
@@ -85,8 +85,8 @@
           </section>
           <section id="arquitetura" class="case__section">
             <h2>Arquitetura</h2>
-            <div class="case__flow"><ol class="flow"><li class="flow__node">kubectl apply</li><li class="flow__node">deployment</li><li class="flow__node flow__node--hl">replicaset</li><li class="flow__node">pods ×N</li><li class="flow__node">service</li></ol></div>
-            <p>Os manifests são aplicados com kubectl. O Deployment gerencia as réplicas da aplicação e o Service expõe os pods de forma estável dentro do cluster.</p>
+            <div class="case__flow"><ol class="flow"><li class="flow__node">kubectl apply</li><li class="flow__node">deployment</li><li class="flow__node flow__node--hl">replicaset</li><li class="flow__node">pods nginx</li><li class="flow__node">service</li></ol></div>
+            <p>Os manifests são aplicados com kubectl. O Deployment mantém as réplicas do Nginx rodando e o Service expõe os pods de forma estável.</p>
           </section>
           <section id="o-que-fiz" class="case__section">
             <h2>O que eu fiz</h2>
@@ -94,7 +94,7 @@
           </section>
           <section id="aprendizados" class="case__section">
             <h2>O que aprendi</h2>
-            <ul class="case__list"><li>Pensar a infraestrutura de forma declarativa.</li><li>A relação entre Deployment, ReplicaSet, Pods e Service.</li><li>A base que hoje uso para trabalhar com OpenShift.</li></ul>
+            <ul class="case__list"><li>Pensar a infraestrutura de forma declarativa.</li><li>A relação entre Deployment, ReplicaSet, Pods e Service.</li><li>A base que hoje uso no dia a dia com OpenShift.</li></ul>
           </section>
           <section id="proximos" class="case__section">
             <h2>Próximos passos</h2>
@@ -104,8 +104,8 @@
       </div>
 
       <nav class="case__pager" aria-label="Outros projetos">
-        <a href="aws-ec2.html"><span>← anterior</span><b>Deploy na AWS EC2</b></a>
-        <a href="home-lab.html"><span>próximo →</span><b>Home Lab em Raspberry Pi 4</b></a>
+        <a href="aws-ec2.html"><span>← anterior</span><b>Deploy e monitoramento na AWS</b></a>
+        <a href="terraform-floci.html"><span>próximo →</span><b>Infra como código com Terraform e Floci</b></a>
       </nav>
     </div>
   </main>
