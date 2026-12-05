@@ -165,7 +165,7 @@ def footer(c, doc):
 import os
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 doc = BaseDocTemplate(OUT, pagesize=A4, leftMargin=18 * mm, rightMargin=18 * mm, topMargin=15 * mm, bottomMargin=16 * mm,
-                      title="Pablo Danilo — DevOps Engineer Júnior", author="Pablo Danilo",
+                      title="Pablo Danilo — DevOps Engineer", author="Pablo Danilo",
                       subject="Currículo", keywords="DevOps, OpenShift, Kubernetes, AWS, Azure, GCP, Terraform, CI/CD")
 frame = Frame(doc.leftMargin, doc.bottomMargin, doc.width, doc.height, id="f", leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)
 doc.addPageTemplates([PageTemplate(id="p", frames=[frame], onPage=footer)])
