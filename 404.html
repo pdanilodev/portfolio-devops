@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>404 · Pablo Danilo</title>
+  <meta name="robots" content="noindex"/>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px;
+      background: #030820 radial-gradient(rgba(124,196,255,.1) 1.2px, transparent 1.3px) 0 0 / 18px 18px;
+      color: #eef3ff; font: 16px/1.6 ui-monospace, Menlo, Consolas, monospace; }
+    .box { width: min(560px, 100%); background: #0a1540;
+      box-shadow: 0 -3px #8fa8ff, 0 3px #8fa8ff, -3px 0 #8fa8ff, 3px 0 #8fa8ff, 10px 13px 0 #1f4fff, 13px 10px 0 #1f4fff; }
+    .bar { background: #1f4fff; padding: 10px 14px; font-size: 12px; letter-spacing: .08em; }
+    pre { margin: 0; padding: 22px; white-space: pre-wrap; color: #cfe0ff; }
+    .k { color: #7cc4ff; }
+    a { display: inline-block; margin: 0 22px 22px; padding: 12px 18px; background: #1f4fff; color: #fff; text-decoration: none;
+      box-shadow: 0 -3px #fff, 0 3px #fff, -3px 0 #fff, 3px 0 #fff; }
+    a:hover { background: #1238d6; }
+  </style>
+</head>
+<body>
+  <main class="box">
+    <div class="bar">BASH</div>
+    <pre><code>$ curl -I <span id="path">/essa-pagina</span>
+HTTP/1.1 <span class="k">404 Not Found</span>
+
+$ echo "essa página não existe (ainda)"</code></pre>
+    <a id="home" href="/">cd ~ (voltar ao início)</a>
+  </main>
+  <script>
+    (function () {
+      var seg = location.pathname.split("/")[1];
+      var home = document.getElementById("home");
+      document.getElementById("path").textContent = location.pathname;
+      if (/\.github\.io$/.test(location.hostname) && seg && !/\./.test(seg)) home.href = "/" + seg + "/";
+    })();
+  </script>
+</body>
+</html>

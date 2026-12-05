@@ -1,0 +1,10 @@
+.git
+.github
+node_modules
+deploy/k8s
+*.md
+package*.json
+eslint.config.js
+.htmlvalidate.json
+.stylelintrc.json
+.editorconfig

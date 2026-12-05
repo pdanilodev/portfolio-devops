@@ -1,0 +1,14 @@
+services:
+  portfolio:
+    build: .
+    image: pdanilodev/portfolio:latest
+    container_name: portfolio
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx
+      - /var/run
+    security_opt:
+      - no-new-privileges:true
