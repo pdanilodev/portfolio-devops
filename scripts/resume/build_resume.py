@@ -68,7 +68,7 @@ story = [
 
 story += section("Resumo profissional")
 story += [
-    Paragraph("DevOps Engineer Júnior na Central IT, atuando na sustentação da plataforma <b>Red Hat OpenShift</b>, "
+    Paragraph("DevOps Engineer na Central IT, atuando na sustentação da plataforma <b>Red Hat OpenShift</b>, "
               "na administração de servidores <b>Ubuntu Linux</b> e em ambiente <b>multi-cloud (Azure, AWS e GCP)</b>. "
               "Experiência prática com Kubernetes, Docker, Terraform, pipelines de CI/CD (GitHub Actions e Jenkins) "
               "e observabilidade com Prometheus e Grafana.", S["p"]),
@@ -80,18 +80,17 @@ story += [
 
 story += section("Experiência profissional")
 story += [
-    entry("DevOps Engineer Júnior — Central IT", "Dez 2026 – Atual", [
-        "Sustentação e monitoramento da plataforma Red Hat OpenShift, acompanhando a saúde do cluster e dos workloads em produção.",
-        "Administração de servidores Ubuntu Linux no data center: configuração, atualização e troubleshooting.",
-        "Monitoramento de servidores e serviços para identificar e tratar falhas antes que afetem os usuários.",
-        "Atuação em ambiente multi-cloud com Microsoft Azure, AWS e Google Cloud (GCP).",
-    ], meta="Alocado em cliente do setor público estadual, com data center próprio e ambiente multi-cloud."),
+    entry("DevOps Engineer — Central IT", "Dez 2026 – Atual", [
+        "Atuo na sustentação da plataforma <b>Red Hat OpenShift</b>, monitorando a saúde do cluster e dos workloads em produção.",
+        "Administro servidores <b>Ubuntu Linux</b> em data center, realizando configuração, atualizações e troubleshooting para manter a disponibilidade dos serviços.",
+        "Monitoro servidores e serviços de forma proativa, identificando e tratando falhas antes que impactem os usuários.",
+        "Atuo em ambiente <b>multi-cloud</b> com Microsoft Azure, AWS e Google Cloud (GCP).",
+    ], meta="Responsabilidades principais"),
     entry("Estagiário de Tecnologia — Prefeitura do Paulista (SEDURTMA)", "Mai 2024 – Jan 2025", [
-        "Implementei uma pipeline de CI/CD com <b>Jenkins</b> para uma aplicação <b>Java</b>, acelerando as entregas e "
-        "aumentando em <b>80% a produtividade</b> do projeto.",
-        "Suporte de infraestrutura de TI: configuração, manutenção e resolução de problemas em equipamentos e ambientes de laboratório.",
-        "Documentação e padronização de processos técnicos, garantindo continuidade das rotinas da equipe.",
-    ]),
+        "Criei uma pipeline de <b>CI/CD com Jenkins</b> para uma aplicação <b>Java</b>, acelerando as entregas e aumentando em <b>80% a produtividade</b> do projeto.",
+        "Prestei suporte de infraestrutura de TI, realizando configuração, manutenção e resolução de problemas em equipamentos e laboratórios.",
+        "Documentei e padronizei processos técnicos, garantindo a continuidade das rotinas da equipe.",
+    ], meta="Responsabilidades principais"),
 ]
 
 story += section("Projetos")

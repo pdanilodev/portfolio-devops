@@ -16,46 +16,6 @@
     sset(k, v) { try { sessionStorage.setItem(k, v); } catch { /* storage indisponível */ } },
   };
 
-  /* ---------- Boot screen (uma vez por sessão) ---------- */
-  const boot = $("#boot");
-  const bootLog = $("#bootLog");
-  const bootBar = $("#bootBar");
-  const BOOT_LINES = [
-    ["$ ssh pablo@portfolio", ""],
-    ["provisionando infraestrutura", "ok"],
-    ["subindo containers (3/3)", "ok"],
-    ["aplicando manifests k8s", "ok"],
-    ["health check /status 200", "ok"],
-    ["deploy concluído — bem-vindo!", ""],
-  ];
-
-  function finishBoot() {
-    boot.classList.add("is-done");
-    store.sset("pd-booted", "1");
-    document.dispatchEvent(new Event("pd:ready"));
-  }
-
-  if (reduceMotion || store.sget("pd-booted")) {
-    root.classList.add("no-boot");
-    requestAnimationFrame(() => document.dispatchEvent(new Event("pd:ready")));
-  } else {
-    let i = 0;
-    const step = () => {
-      if (i >= BOOT_LINES.length) { setTimeout(finishBoot, 280); return; }
-      const [text, status] = BOOT_LINES[i];
-      const line = document.createElement("div");
-      line.innerHTML = status
-        ? `<span class="dim">›</span> ${text} <span class="dim">${".".repeat(Math.max(2, 34 - text.length))}</span> <span class="ok">[ OK ]</span>`
-        : `<span class="${i === 0 ? "dim" : "ok"}">${text}</span>`;
-      bootLog.appendChild(line);
-      i += 1;
-      bootBar.style.width = `${(i / BOOT_LINES.length) * 100}%`;
-      setTimeout(step, i === 1 ? 260 : 170);
-    };
-    setTimeout(step, 150);
-    boot.addEventListener("click", finishBoot, { once: true });
-  }
-
   /* ---------- Tema ---------- */
   const themeBtn = $("#themeToggle");
   themeBtn.addEventListener("click", () => {
@@ -63,60 +23,6 @@
     root.dataset.theme = next;
     store.set("pd-theme", next);
   });
-
-  /* ---------- Saudação por horário ---------- */
-  const h = new Date().getHours();
-  $("#greeting").textContent = h < 5 ? "Boa madrugada" : h < 12 ? "Bom dia" : h < 18 ? "Boa tarde" : "Boa noite";
-  $("#year").textContent = new Date().getFullYear();
-
-  /* ---------- Prompt digitando ---------- */
-  const typedEl = $("#typed");
-  const COMMANDS = ["whoami", "kubectl get pods", "docker compose up -d", "systemctl status nginx", "cat pablo.yaml"];
-  if (!reduceMotion) {
-    let c = 0;
-    const type = async () => {
-      const word = COMMANDS[c % COMMANDS.length];
-      for (let k = typedEl.textContent.length; k >= 0; k--) { typedEl.textContent = typedEl.textContent.slice(0, k); await wait(35); }
-      for (let k = 1; k <= word.length; k++) { typedEl.textContent = word.slice(0, k); await wait(70); }
-      c += 1;
-      setTimeout(type, 2600);
-    };
-    document.addEventListener("pd:ready", () => setTimeout(type, 2400), { once: true });
-  }
-  function wait(ms) { return new Promise((r) => setTimeout(r, ms)); }
-
-  /* ---------- Marquee de ferramentas ---------- */
-  const TOOLS = [
-    ["amazonwebservices", "AWS"],
-    ["docker", "Docker"],
-    ["kubernetes", "Kubernetes"],
-    ["linux", "Linux"],
-    ["githubactions", "GitHub Actions"],
-    ["jenkins", "Jenkins"],
-    ["azure", "Azure"],
-    ["python", "Python"],
-    ["bash", "Bash"],
-    ["raspberrypi", "Raspberry Pi"],
-    ["openshift", "OpenShift"],
-    ["ubuntu", "Ubuntu"],
-    ["terraform", "Terraform"],
-    ["prometheus", "Prometheus"],
-    ["googlecloud", "GCP"],
-    ["grafana", "Grafana"],
-    ["vercel", "Vercel"],
-    ["elasticsearch", "Elastic"],
-    ["git", "Git"],
-    ["nginx", "Nginx"],
-    ["yaml", "YAML"],
-    ["java", "Java"],
-    ["react", "React"],
-    ["nextjs", "Next.js"],
-    ["nodejs", "Node.js"],
-    ["dotnetcore", "ASP.NET"],
-  ];
-  const track = $("#marquee");
-  const tiles = TOOLS.map(([icon, name]) => `<div class="tool"><span class="ti" style="-webkit-mask-image:url(assets/icons/${icon}.svg);mask-image:url(assets/icons/${icon}.svg)"></span><span>${name}</span></div>`).join("");
-  track.innerHTML = tiles + tiles; // duplicado para loop contínuo
 
   /* ---------- Utilidades ---------- */
   const esc = (s) => String(s).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
@@ -214,21 +120,22 @@
   let shown = PAGE * 2;
 
   function renderProjects() {
-    projGrid.innerHTML = projects.slice(0, shown).map((p) => `
+    projGrid.innerHTML = projects.slice(0, shown).map((p, n) => `
       <article class="pcard${p.featured ? " pcard--featured" : ""}">
         <a class="pcard__link" href="projects/${esc(p.slug)}.html">
           <div class="pcard__cover">
+            <span class="pcard__unit">Unit ${String(n + 1).padStart(2, "0")}</span>
+            <span class="pcard__kind">${esc(p.cat)}</span>
             <span class="pcard__mark" aria-hidden="true">${esc(p.mark)}</span>
-            <p class="pcard__name">${esc(p.card || p.title)}</p>
-            <ul class="pcard__icons">${p.icons.slice(0, 4).map(([i, n]) => `<li title="${esc(n)}">${icon(i, n)}</li>`).join("")}</ul>
+            <ol class="flow" aria-label="Arquitetura">${p.arch.slice(0, 4).map((x, i) => `<li class="flow__node${i === 1 ? " flow__node--hl" : ""}">${esc(x)}</li>`).join("")}</ol>
           </div>
           <div class="pcard__body">
-            <div>
-              <p class="pcard__cat">${esc(p.cat)}</p>
-              <h3>${esc(p.title)}</h3>
-              <p class="pcard__sum">${esc(p.summary)}</p>
+            <h3>${esc(p.title)}</h3>
+            <p class="pcard__sum">${esc(p.summary)}</p>
+            <div class="pcard__foot">
+              <span class="pcard__icons">${p.icons.slice(0, 4).map(([i, nm]) => icon(i, nm)).join("")}</span>
+              <span class="pcard__cta">Ler case →</span>
             </div>
-            <span class="pcard__cta">Ver case <svg class="ic"><use href="#i-arrow"/></svg></span>
           </div>
         </a>
       </article>`).join("");
@@ -276,7 +183,7 @@
       feed.innerHTML = `<li class="post post--empty">
         <svg class="ic"><use href="#i-news"/></svg>
         <p><b>Novas publicações em breve.</b><br/>Enquanto isso, me acompanhe direto no LinkedIn.</p>
-        <a class="btn btn--primary btn--sm" href="${LINKEDIN}" target="_blank" rel="noopener">Abrir LinkedIn</a></li>`;
+        <a class="btn btn--accent btn--sm" href="${LINKEDIN}" target="_blank" rel="noopener">Abrir LinkedIn</a></li>`;
       return;
     }
     feed.innerHTML = posts
@@ -289,7 +196,7 @@
           <a class="post__link" href="${esc(safeUrl(p.url))}" target="_blank" rel="noopener">
             <div class="post__head">
               <img class="post__avatar" src="assets/img/avatar.webp" alt="" width="40" height="40" loading="lazy"/>
-              <div class="post__who"><b>Pablo Danilo</b><span>DevOps & Cloud · Ciência da Computação</span>
+              <div class="post__who"><b>Pablo Danilo</b><span>DevOps Engineer</span>
                 <time datetime="${esc(p.date)}">${esc(relDate(p.date))}</time></div>
               <svg class="ic post__brand" aria-hidden="true"><use href="#i-linkedin"/></svg>
             </div>
@@ -350,8 +257,10 @@
         io.unobserve(e.target);
       });
     }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
-    document.addEventListener("pd:ready", () => revealEls.forEach((el) => io.observe(el)), { once: true });
+    revealEls.forEach((el) => io.observe(el));
   }
+
+  $("#year").textContent = new Date().getFullYear();
 
   /* ---------- Copiar e-mail ---------- */
   const copied = $("#copied");

@@ -52,7 +52,7 @@ function page(p, i) {
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title>${esc(p.title)} · Pablo Danilo</title>
   <meta name="description" content="${esc(p.summary)}"/>
-  <meta name="theme-color" content="#1F4FFF"/>
+  <meta name="theme-color" content="#F4F4F0"/>
   <meta property="og:type" content="article"/>
   <meta property="og:title" content="${esc(p.title)} · Pablo Danilo"/>
   <meta property="og:description" content="${esc(p.summary)}"/>
@@ -60,7 +60,7 @@ function page(p, i) {
   <meta property="og:url" content="https://pdanilo.com/projects/${p.slug}"/>
   <link rel="canonical" href="https://pdanilo.com/projects/${p.slug}"/>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg"/>
-  <link rel="preload" href="../assets/fonts/pixelify-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin/>
+  <link rel="preload" href="../assets/fonts/geist-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin/>
   <link rel="stylesheet" href="../assets/css/style.css"/>
   <script src="../assets/js/theme.js"></script>
 </head>
@@ -71,23 +71,24 @@ ${sprite}
   <div class="progress" aria-hidden="true"><span id="progress"></span></div>
 
   <header class="header" id="header">
-    <a class="logo" href="../index.html" aria-label="Pablo Danilo, voltar ao início">
-      <img src="../assets/img/logo.svg" alt="" width="36" height="36"/>
-      <span class="logo__text">pablo<span class="logo__dot">.</span>dev</span>
-    </a>
-    <span></span>
-    <div class="header__actions">
-      <button class="icon-btn" id="themeToggle" type="button" aria-label="Alternar tema claro/escuro">
-        <svg class="ic ic--sun"><use href="#i-sun"/></svg>
-        <svg class="ic ic--moon"><use href="#i-moon"/></svg>
-      </button>
-      <a class="btn btn--ghost btn--sm header__cta" href="../index.html#contato"><svg class="ic"><use href="#i-mail"/></svg> Vamos conversar</a>
+    <div class="header__inner">
+      <a class="logo" href="../index.html" aria-label="Pablo Danilo, voltar ao início">
+        <img src="../assets/img/logo.svg" alt="" width="28" height="28"/>
+        <span class="logo__text">Pablo Danilo</span>
+      </a>
+      <div class="header__actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Alternar tema claro/escuro">
+          <svg class="ic ic--sun"><use href="#i-sun"/></svg>
+          <svg class="ic ic--moon"><use href="#i-moon"/></svg>
+        </button>
+        <a class="btn btn--dark btn--sm" href="../index.html#contato">Contato</a>
+      </div>
     </div>
   </header>
 
   <main id="conteudo" class="case">
     <div class="container">
-      <a class="case__back" href="../index.html#projetos">← voltar aos projetos</a>
+      <a class="case__back" href="../index.html#projetos">← Voltar aos projetos</a>
       <p class="case__badge">${esc(p.badge)}</p>
       <h1 class="case__title">${title(p)}</h1>
       <p class="case__subtitle">${esc(p.subtitle)}</p>
@@ -121,12 +122,9 @@ ${p.sections.map((s) => `          <section id="${s.id}" class="case__section">
 
   <footer class="footer">
     <div class="container footer__inner">
-      <a class="logo" href="../index.html" aria-label="Voltar ao início">
-        <img src="../assets/img/logo.svg" alt="" width="36" height="36"/>
-        <span class="logo__text">pablo<span class="logo__dot">.</span>dev</span>
-      </a>
+      <a class="logo" href="../index.html" aria-label="Voltar ao início"><img src="../assets/img/logo.svg" alt="" width="24" height="24"/><span class="logo__text">pdanilo.com</span></a>
       <p class="footer__meta">© 2026 Pablo Danilo · página gerada a partir de projects.json</p>
-      <a class="footer__top" href="#conteudo">voltar ao topo ↑</a>
+      <a class="footer__top" href="#conteudo">Voltar ao topo ↑</a>
     </div>
   </footer>
   <script src="../assets/js/case.js" defer></script>

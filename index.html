@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Pablo Danilo · DevOps &amp; Cloud</title>
-  <meta name="description" content="Pablo Danilo — DevOps Engineer Júnior na Central IT. OpenShift, Kubernetes, Linux e multi-cloud (Azure, AWS, GCP), com foco em segurança." />
+  <title>Pablo Danilo · DevOps Engineer</title>
+  <meta name="description" content="Pablo Danilo — DevOps Engineer na Central IT. OpenShift, Kubernetes, Linux, Terraform e multi-cloud (Azure, AWS, GCP), com foco em DevSecOps." />
   <meta name="author" content="Pablo Danilo" />
-  <meta name="theme-color" content="#1F4FFF" />
+  <meta name="theme-color" content="#F4F4F0" />
 
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Pablo Danilo · DevOps &amp; Cloud" />
-  <meta property="og:description" content="DevOps Engineer Júnior: OpenShift, Linux e multi-cloud. Veja meus projetos e vamos conversar." />
+  <meta property="og:title" content="Pablo Danilo · DevOps Engineer" />
+  <meta property="og:description" content="Infraestrutura confiável com OpenShift, Kubernetes e multi-cloud. Projetos, experiência e contato." />
   <meta property="og:image" content="https://pdanilo.com/assets/img/og.jpg" />
   <meta property="og:url" content="https://pdanilo.com/" />
   <link rel="canonical" href="https://pdanilo.com/" />
@@ -18,10 +18,9 @@
   <meta name="twitter:card" content="summary_large_image" />
 
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="preload" href="assets/fonts/pixelify-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/geist-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/geist-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="assets/css/style.css?v=8d3faf63" />
-
+  <link rel="stylesheet" href="assets/css/style.css?v=94b08a07" />
   <script src="assets/js/theme.js?v=6161f7df"></script>
 </head>
 <body>
@@ -52,342 +51,311 @@
 </svg>
 
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-
-  <!-- Boot screen -->
-  <div class="boot" id="boot" aria-hidden="true">
-    <div class="boot__inner">
-      <pre class="boot__log" id="bootLog"></pre>
-      <div class="boot__bar"><span id="bootBar"></span></div>
-    </div>
-  </div>
-
   <div class="grain" aria-hidden="true"></div>
   <div class="progress" aria-hidden="true"><span id="progress"></span></div>
 
-  <!-- Header -->
   <header class="header" id="header">
-    <a class="logo" href="#inicio" aria-label="Pablo Danilo, voltar ao início">
-      <img src="assets/img/logo.svg" alt="" width="36" height="36" />
-      <span class="logo__text">pablo<span class="logo__dot">.</span>dev</span>
-    </a>
-
-    <nav class="nav" aria-label="Seções">
-      <ul class="nav__list">
-        <li><a class="nav__link is-active" href="#inicio" data-section="inicio"><svg class="ic"><use href="#i-home"/></svg><span>Início</span></a></li>
-        <li><a class="nav__link" href="#stack" data-section="stack"><svg class="ic"><use href="#i-stack"/></svg><span>Stack</span></a></li>
-        <li><a class="nav__link" href="#projetos" data-section="projetos"><svg class="ic"><use href="#i-folder"/></svg><span>Projetos</span></a></li>
-        <li><a class="nav__link" href="#experiencia" data-section="experiencia"><svg class="ic"><use href="#i-pipe"/></svg><span>Experiência</span></a></li>
-        <li><a class="nav__link" href="#posts" data-section="posts"><svg class="ic"><use href="#i-news"/></svg><span>Posts</span></a></li>
-        <li><a class="nav__link" href="#sobre" data-section="sobre"><svg class="ic"><use href="#i-user"/></svg><span>Sobre</span></a></li>
-        <li><a class="nav__link" href="#contato" data-section="contato"><svg class="ic"><use href="#i-mail"/></svg><span>Contato</span></a></li>
-      </ul>
-    </nav>
-
-    <div class="header__actions">
-      <button class="icon-btn" id="themeToggle" type="button" aria-label="Alternar tema claro/escuro">
-        <svg class="ic ic--sun"><use href="#i-sun"/></svg>
-        <svg class="ic ic--moon"><use href="#i-moon"/></svg>
-      </button>
-      <a class="btn btn--ghost btn--sm header__cta" href="#contato">
-        <svg class="ic"><use href="#i-mail"/></svg> Vamos conversar
+    <div class="header__inner">
+      <a class="logo" href="#inicio" aria-label="Pablo Danilo, voltar ao início">
+        <img src="assets/img/logo.svg" alt="" width="28" height="28" />
+        <span class="logo__text">Pablo Danilo</span>
       </a>
+
+      <nav class="nav" aria-label="Seções">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="#experiencia" data-section="experiencia">Experiência</a></li>
+          <li><a class="nav__link" href="#projetos" data-section="projetos">Projetos</a></li>
+          <li><a class="nav__link" href="#stack" data-section="stack">Stack</a></li>
+          <li><a class="nav__link" href="#formacao" data-section="formacao">Formação</a></li>
+          <li><a class="nav__link" href="#posts" data-section="posts">Posts</a></li>
+          <li><a class="nav__link" href="#contato" data-section="contato">Contato</a></li>
+        </ul>
+      </nav>
+
+      <div class="header__actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Alternar tema claro/escuro">
+          <svg class="ic ic--sun"><use href="#i-sun"/></svg>
+          <svg class="ic ic--moon"><use href="#i-moon"/></svg>
+        </button>
+        <a class="btn btn--dark btn--sm header__cta" href="assets/docs/Pablo-Danilo-DevOps-Engineer.pdf" download="Pablo-Danilo-DevOps-Engineer.pdf">Currículo</a>
+      </div>
     </div>
   </header>
 
   <main id="conteudo">
 
     <!-- Hero -->
-    <section class="hero section" id="inicio">
-      <div class="container hero__grid">
-        <div class="hero__copy">
-          <p class="prompt reveal"><span class="prompt__user">pablo@pd</span>:<span class="prompt__path">~</span>$ <span class="typed" id="typed">whoami</span><span class="caret" aria-hidden="true"></span></p>
+    <section class="hero" id="inicio">
+      <div class="container">
+        <p class="meta-line reveal">
+          <span>DevOps Engineer</span><span>Paulista · PE · BR</span><span class="meta-line__live"><i class="dot dot--live" aria-hidden="true"></i>Central IT</span><span>2026</span>
+        </p>
 
-          <h1 class="hero__title reveal">
-            <span class="hero__hello"><span id="greeting">Olá</span>, eu sou o</span>
-            <span class="hero__name">Pablo <mark>Danilo</mark></span>
-          </h1>
-
-          <p class="hero__lead reveal">
-            <strong>DevOps Engineer Júnior</strong> na <strong>Central IT</strong>, trabalhando com
-            <strong>OpenShift</strong>, servidores Linux e ambiente <strong>multi-cloud</strong>.
-          </p>
-          <p class="hero__sub reveal">
-            Também estudo Ciência da Computação e mantenho meu próprio home lab.
-            Meu foco é a interseção entre DevOps e segurança da informação.
-          </p>
-
-          <div class="hero__ctas reveal">
-            <a class="btn btn--primary" href="#projetos">Ver meus projetos <svg class="ic"><use href="#i-arrow"/></svg></a>
-            <a class="btn btn--ghost" href="assets/docs/Pablo-Danilo-DevOps-Engineer.pdf" download="Pablo-Danilo-DevOps-Engineer.pdf"><svg class="ic"><use href="#i-download"/></svg> Baixar currículo</a>
+        <div class="hero__grid">
+          <div class="hero__copy">
+            <h1 class="hero__name reveal">Pablo<br />Danilo<span class="hero__dot">.</span></h1>
+            <p class="hero__lead reveal">
+              Engenheiro DevOps construindo e operando infraestrutura confiável com
+              <b>OpenShift</b>, <b>Kubernetes</b>, <b>Linux</b> e ambientes <b>multi-cloud</b>.
+              Foco em automação, observabilidade e segurança desde o primeiro commit.
+            </p>
+            <div class="hero__ctas reveal">
+              <a class="btn btn--accent" href="#projetos">Ver projetos <svg class="ic"><use href="#i-arrow"/></svg></a>
+              <a class="btn btn--ghost" href="assets/docs/Pablo-Danilo-DevOps-Engineer.pdf" download="Pablo-Danilo-DevOps-Engineer.pdf"><svg class="ic"><use href="#i-download"/></svg> Baixar currículo</a>
+            </div>
+            <ul class="hero__links reveal">
+              <li><a href="https://github.com/pdanilodev" target="_blank" rel="noopener">GitHub ↗</a></li>
+              <li><a href="https://www.linkedin.com/in/pdanilodev/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+              <li><a href="mailto:pdanilodev@gmail.com">pdanilodev@gmail.com</a></li>
+            </ul>
           </div>
 
-          <ul class="hero__meta reveal">
-            <li><span class="dot dot--live" aria-hidden="true"></span> DevOps Jr. @ Central IT</li>
-            <li><svg class="ic"><use href="#i-pin"/></svg> Paulista, PE</li>
-            <li><svg class="ic"><use href="#i-shield"/></svg> OpenShift · Multi-cloud · SecOps</li>
-          </ul>
+          <figure class="portrait reveal">
+            <div class="portrait__frame">
+              <span class="tick tick--tl" aria-hidden="true"></span><span class="tick tick--tr" aria-hidden="true"></span>
+              <span class="tick tick--bl" aria-hidden="true"></span><span class="tick tick--br" aria-hidden="true"></span>
+              <img src="assets/img/avatar.webp" alt="Avatar em pixel art de Pablo Danilo" width="512" height="512" />
+            </div>
+            <figcaption><span>fig. 01</span><span>pablo.png · 512 × 512</span></figcaption>
+          </figure>
         </div>
 
-        <div class="hero__visual reveal">
-          <figure class="window window--avatar">
-            <div class="window__bar">
-              <span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="window__title">~/pablo.png</span>
-            </div>
-            <div class="window__body">
-              <img src="assets/img/avatar.webp" alt="Avatar em pixel art de Pablo Danilo sorrindo, de jaqueta branca" width="512" height="512" />
-            </div>
-            <figcaption class="window__status">
-              <span><span class="dot dot--live" aria-hidden="true"></span> status: <b>online</b></span>
-              <span>build <b>passing</b> <svg class="ic"><use href="#i-check"/></svg></span>
-            </figcaption>
-          </figure>
-          <div class="sticker sticker--a" aria-hidden="true">&lt;/&gt;</div>
-          <div class="sticker sticker--b" aria-hidden="true">$_</div>
-        </div>
+        <dl class="stats reveal">
+          <div class="stat"><dt>CI/CD com Jenkins</dt><dd><b>+80%</b><span>de produtividade em um projeto Java</span></dd></div>
+          <div class="stat"><dt>Multi-cloud</dt><dd><b>3</b><span>clouds no dia a dia: Azure, AWS e GCP</span></dd></div>
+          <div class="stat"><dt>Home lab</dt><dd><b>5</b><span>pods Nginx em Kubernetes monitorados no Grafana</span></dd></div>
+          <div class="stat"><dt>Robótica · FTC</dt><dd><b>1<sup>a</sup></b><span>equipe de PE no Mundial, com Inspire Award</span></dd></div>
+        </dl>
       </div>
     </section>
 
-    <!-- Stack: etapas do ciclo DevOps -->
-    <section class="section stack" id="stack" aria-labelledby="stack-title">
-      <div class="container">
-        <header class="section__head reveal">
-          <p class="eyebrow">// 01 — stack</p>
-          <h2 class="section__title" id="stack-title">Minha stack, <span class="hl">etapa por etapa</span></h2>
-          <p class="section__lead">Escolha uma etapa para ver as ferramentas que uso e onde já apliquei cada uma.</p>
+    <!-- Experiência -->
+    <section class="section" id="experiencia" aria-labelledby="xp-title">
+      <div class="container section__grid">
+        <header class="section__side">
+          <p class="section__num">01</p>
+          <h2 class="section__title" id="xp-title">Experiência</h2>
+          <p class="section__note">Onde eu opero infraestrutura de verdade.</p>
         </header>
 
-        <div class="phases reveal">
-          <div class="phases__nav" role="tablist" aria-label="Etapas do ciclo DevOps" aria-orientation="vertical" id="phaseTabs"></div>
-          <article class="phases__panel" id="phasePanel" role="tabpanel" aria-live="polite"></article>
-        </div>
+        <div class="section__body">
+          <article class="role role--current reveal">
+            <div class="role__when"><span class="tag tag--live"><i class="dot dot--live" aria-hidden="true"></i>Atual</span><span>Dez 2026 — hoje</span></div>
+            <div class="role__main">
+              <h3>DevOps Engineer</h3>
+              <p class="role__org">Central IT</p>
+              <p class="role__label">Responsabilidades principais</p>
+              <ul class="role__list">
+                <li>Atuo na sustentação da plataforma <b>Red Hat OpenShift</b>, monitorando a saúde do cluster e dos workloads em produção.</li>
+                <li>Administro servidores <b>Ubuntu Linux</b> em data center, realizando configuração, atualizações e troubleshooting para manter a disponibilidade dos serviços.</li>
+                <li>Monitoro servidores e serviços de forma proativa, identificando e tratando falhas antes que impactem os usuários.</li>
+                <li>Atuo em ambiente <b>multi-cloud</b> com Microsoft Azure, AWS e Google Cloud (GCP).</li>
+              </ul>
+              <ul class="tags"><li>OpenShift</li><li>Kubernetes</li><li>Ubuntu Linux</li><li>Azure</li><li>AWS</li><li>GCP</li><li>Monitoramento</li></ul>
+            </div>
+          </article>
 
-        <div class="marquee" aria-hidden="true">
-          <div class="marquee__track" id="marquee"></div>
+          <article class="role reveal">
+            <div class="role__when"><span>Mai 2024 — Jan 2025</span><span class="role__dur">9 meses</span></div>
+            <div class="role__main">
+              <h3>Estagiário de Tecnologia</h3>
+              <p class="role__org">Prefeitura do Paulista · SEDURTMA</p>
+              <p class="role__label">Responsabilidades principais</p>
+              <ul class="role__list">
+                <li>Criei uma pipeline de <b>CI/CD com Jenkins</b> para uma aplicação Java, acelerando as entregas e aumentando em <b>80% a produtividade</b> do projeto.</li>
+                <li>Prestei suporte de infraestrutura de TI, realizando configuração, manutenção e resolução de problemas em equipamentos e laboratórios.</li>
+                <li>Documentei e padronizei processos técnicos, garantindo a continuidade das rotinas da equipe.</li>
+              </ul>
+              <ul class="tags"><li>Jenkins</li><li>CI/CD</li><li>Java</li><li>Infraestrutura de TI</li><li>Documentação</li></ul>
+            </div>
+          </article>
+
+          <p class="subhead reveal">Liderança e comunidade</p>
+
+          <article class="role reveal">
+            <div class="role__when"><span>FIRST Tech Challenge</span><span class="role__dur">Equipe #23504</span></div>
+            <div class="role__main">
+              <h3>Mentor de Robótica</h3>
+              <p class="role__org">Space Tech #23504</p>
+              <div class="awards">
+                <div class="award"><b>1<sup>a</sup></b><span>equipe de Pernambuco no Mundial da FTC</span></div>
+                <div class="award"><b>Inspire</b><span>Award no Mundial, o principal prêmio</span></div>
+                <div class="award"><b>5</b><span>prêmios em uma temporada: Regional, Nacional e Mundial</span></div>
+              </div>
+              <ul class="role__list">
+                <li>Orientei a equipe na programação do robô e na preparação para as competições, do Regional ao Mundial.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="role reveal">
+            <div class="role__when"><span>FIRST Tech Challenge</span><span class="role__dur">Equipe #23504</span></div>
+            <div class="role__main">
+              <h3>Competidor · Programação</h3>
+              <p class="role__org">Space Tech #23504</p>
+              <p class="role__label">Responsabilidades principais</p>
+              <ul class="role__list">
+                <li>Atuei na programação do robô junto com a equipe.</li>
+                <li>Criei um sistema de Kanban para organizar a produção da equipe, dando visibilidade às tarefas e aos prazos de competição.</li>
+              </ul>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
     <!-- Projetos -->
-    <section class="section projects" id="projetos" aria-labelledby="proj-title">
-      <div class="container">
-        <header class="section__head section__head--row reveal">
-          <div>
-            <p class="eyebrow">// 02 — projetos</p>
-            <h2 class="section__title" id="proj-title">Projetos que já <span class="hl">coloquei no ar</span></h2>
-          </div>
-          <a class="btn btn--ghost btn--sm" href="https://github.com/pdanilodev" target="_blank" rel="noopener"><svg class="ic"><use href="#i-github"/></svg> GitHub</a>
+    <section class="section" id="projetos" aria-labelledby="proj-title">
+      <div class="container section__grid">
+        <header class="section__side">
+          <p class="section__num">02</p>
+          <h2 class="section__title" id="proj-title">Projetos</h2>
+          <p class="section__note">Cada um com página própria: desafio, arquitetura, o que fiz e o que aprendi.</p>
+          <a class="link-arrow" href="https://github.com/pdanilodev" target="_blank" rel="noopener">Todos no GitHub ↗</a>
         </header>
-
-        <div class="projects__grid" id="projGrid" aria-live="polite"></div>
-        <div class="projects__more"><button class="btn btn--ghost" type="button" id="projMore" hidden>Carregar mais projetos</button></div>
+        <div class="section__body">
+          <div class="projects" id="projGrid" aria-live="polite"></div>
+          <div class="projects__more"><button class="btn btn--ghost" type="button" id="projMore" hidden>Carregar mais projetos</button></div>
+        </div>
       </div>
     </section>
 
-    <!-- Experiência -->
-    <section class="section journey" id="experiencia" aria-labelledby="journey-title">
-      <div class="container">
-        <header class="section__head reveal">
-          <p class="eyebrow">// 03 — experiência</p>
-          <h2 class="section__title" id="journey-title">Onde eu <span class="hl">opero infraestrutura</span></h2>
+    <!-- Stack -->
+    <section class="section" id="stack" aria-labelledby="stack-title">
+      <div class="container section__grid">
+        <header class="section__side">
+          <p class="section__num">03</p>
+          <h2 class="section__title" id="stack-title">Stack</h2>
+          <p class="section__note">Organizada pelas etapas do ciclo DevOps, com onde já usei cada ferramenta.</p>
         </header>
-
-        <ol class="timeline">
-          <li class="tl tl--current reveal">
-            <div class="tl__when"><span class="tl__date">hoje</span><span class="tl__dot" aria-hidden="true"></span></div>
-            <article class="tl__card">
-              <header class="tl__head">
-                <div>
-                  <p class="tl__kind"><span class="tag tag--live">● atual</span> emprego</p>
-                  <h3>DevOps Engineer Júnior</h3>
-                  <p class="tl__org">Central IT</p>
-                </div>
-                <div class="tl__logo" aria-hidden="true"><svg class="ic"><use href="#i-stack"/></svg></div>
-              </header>
-              <ul class="tl__list">
-                <li><b>OpenShift:</b> cuido da plataforma, acompanhando a saúde do cluster e dos workloads.</li>
-                <li><b>Monitoramento:</b> acompanho servidores e serviços para agir antes que o problema chegue ao usuário.</li>
-                <li><b>Servidores:</b> administração de servidores Ubuntu Linux.</li>
-                <li><b>Multi-cloud:</b> ambiente com Azure, AWS e GCP.</li>
-              </ul>
-              <ul class="tl__tech">
-                <li><span class="ti" style="-webkit-mask-image:url(assets/icons/openshift.svg);mask-image:url(assets/icons/openshift.svg)"></span>OpenShift</li>
-                <li><span class="ti" style="-webkit-mask-image:url(assets/icons/ubuntu.svg);mask-image:url(assets/icons/ubuntu.svg)"></span>Ubuntu</li>
-                <li><span class="ti" style="-webkit-mask-image:url(assets/icons/azure.svg);mask-image:url(assets/icons/azure.svg)"></span>Azure</li>
-                <li><span class="ti" style="-webkit-mask-image:url(assets/icons/amazonwebservices.svg);mask-image:url(assets/icons/amazonwebservices.svg)"></span>AWS</li>
-                <li><span class="ti" style="-webkit-mask-image:url(assets/icons/googlecloud.svg);mask-image:url(assets/icons/googlecloud.svg)"></span>GCP</li>
-              </ul>
-            </article>
-          </li>
-
-          <li class="tl reveal">
-            <div class="tl__when"><span class="tl__date">contínuo</span><span class="tl__dot" aria-hidden="true"></span></div>
-            <article class="tl__card">
-              <header class="tl__head">
-                <div>
-                  <p class="tl__kind"><span class="tag">em operação</span> projeto pessoal</p>
-                  <h3>Home Lab DevOps</h3>
-                  <p class="tl__org">Raspberry Pi 4</p>
-                </div>
-                <div class="tl__logo" aria-hidden="true"><svg class="ic"><use href="#i-terminal"/></svg></div>
-              </header>
-              <ul class="tl__list">
-                <li>Cluster Kubernetes com 5 pods Nginx monitorados pelo Grafana.</li>
-                <li>Observabilidade com Prometheus, Node Exporter e Grafana, tudo em containers.</li>
-                <li>Atualizações, backup e estabilidade do ambiente por minha conta.</li>
-              </ul>
-              <a class="tl__link" href="projects/home-lab.html">ver o case do home lab →</a>
-            </article>
-          </li>
-
-          <li class="tl reveal">
-            <div class="tl__when"><span class="tl__date">2024 – 2025</span><span class="tl__dot" aria-hidden="true"></span></div>
-            <article class="tl__card">
-              <header class="tl__head">
-                <div>
-                  <p class="tl__kind"><span class="tag">mai 2024 – jan 2025</span> estágio</p>
-                  <h3>Estagiário de Tecnologia</h3>
-                  <p class="tl__org">Prefeitura do Paulista · SEDURTMA</p>
-                </div>
-                <div class="tl__logo" aria-hidden="true"><svg class="ic"><use href="#i-shield"/></svg></div>
-              </header>
-              <ul class="tl__list">
-                <li>Suporte de infraestrutura de TI: configuração, manutenção e resolução de problemas em equipamentos e laboratórios.</li>
-                <li>Organização e documentação de processos técnicos, garantindo continuidade e padronização das rotinas.</li>
-              </ul>
-            </article>
-          </li>
-        </ol>
-
-        <div class="edu">
-          <div class="edu__col">
-            <h3 class="edu__title reveal"><svg class="ic"><use href="#i-cert"/></svg> Formação</h3>
-            <article class="degree degree--current reveal">
-              <p class="degree__kind"><span class="tag tag--run">cursando</span> bacharelado</p>
-              <h4>Ciência da Computação</h4>
-              <p class="degree__org">UniFBV</p>
-              <div class="degree__bar" data-start="2026-07" data-end="2030-07" role="img" aria-label="Progresso do curso">
-                <span class="degree__fill"></span>
-              </div>
-              <p class="degree__dates"><span>jul 2026</span><span class="degree__pct" id="degreePct"></span><span>jul 2030</span></p>
-            </article>
-            <article class="degree reveal">
-              <p class="degree__kind"><span class="tag">concluído</span> ensino médio</p>
-              <h4>SESI Paulista</h4>
-              <p class="degree__dates"><span>fev 2023 – dez 2025</span></p>
-            </article>
+        <div class="section__body">
+          <div class="phases reveal">
+            <div class="phases__nav" role="tablist" aria-label="Etapas do ciclo DevOps" aria-orientation="vertical" id="phaseTabs"></div>
+            <article class="phases__panel" id="phasePanel" role="tabpanel" aria-live="polite"></article>
           </div>
+        </div>
+      </div>
+    </section>
 
-          <div class="edu__col">
-            <h3 class="edu__title reveal"><svg class="ic"><use href="#i-check"/></svg> Cursos e certificações</h3>
-            <ul class="courses">
-              <li class="course reveal"><span class="course__badge">RS</span><div><b>Containers com Docker e Docker Compose</b><span>Rocketseat</span></div></li>
-              <li class="course reveal"><span class="course__badge">RS</span><div><b>DevOps Culture Fundamentals</b><span>Rocketseat</span></div></li>
-              <li class="course reveal"><span class="course__badge">UD</span><div><b>Python para DevOps</b><span>Udemy</span></div></li>
-              <li class="course reveal"><span class="course__badge">M</span><div><b>Introduction to Front-End Development</b><span>Meta</span></div></li>
-            </ul>
+    <!-- Formação -->
+    <section class="section" id="formacao" aria-labelledby="edu-title">
+      <div class="container section__grid">
+        <header class="section__side">
+          <p class="section__num">04</p>
+          <h2 class="section__title" id="edu-title">Formação</h2>
+          <p class="section__note">Educação formal, cursos e certificações.</p>
+        </header>
+        <div class="section__body">
+          <div class="edu">
+            <div class="edu__col">
+              <p class="role__label">Educação</p>
+              <article class="degree reveal">
+                <div class="degree__top"><h3>Ciência da Computação</h3><span class="tag">Bacharelado</span></div>
+                <p class="degree__org">UniFBV</p>
+                <div class="degree__bar" data-start="2026-07" data-end="2030-07" role="img" aria-label="Progresso do curso"><span class="degree__fill"></span></div>
+                <p class="degree__dates"><span>Jul 2026</span><span class="degree__pct" id="degreePct"></span><span>Jul 2030</span></p>
+              </article>
+              <article class="degree reveal">
+                <div class="degree__top"><h3>Ensino Médio</h3><span class="tag">Concluído</span></div>
+                <p class="degree__org">SESI Paulista</p>
+                <p class="degree__dates"><span>Fev 2023 — Dez 2025</span></p>
+              </article>
+            </div>
+
+            <div class="edu__col">
+              <p class="role__label">Cursos e certificações</p>
+              <ul class="courses">
+                <li class="course reveal"><span class="course__name">Containers com Docker e Docker Compose</span><span class="course__org">Rocketseat</span></li>
+                <li class="course reveal"><span class="course__name">DevOps Culture Fundamentals</span><span class="course__org">Rocketseat</span></li>
+                <li class="course reveal"><span class="course__name">Python para DevOps</span><span class="course__org">Udemy</span></li>
+                <li class="course reveal"><span class="course__name">Introduction to Front-End Development</span><span class="course__org">Meta</span></li>
+              </ul>
+              <p class="role__label role__label--gap">Idiomas</p>
+              <ul class="courses">
+                <li class="course"><span class="course__name">Português</span><span class="course__org">Nativo</span></li>
+                <li class="course"><span class="course__name">Inglês</span><span class="course__org">B2 · técnico e profissional</span></li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Publicações -->
-    <section class="section posts" id="posts" aria-labelledby="posts-title">
-      <div class="container">
-        <header class="section__head section__head--row reveal">
-          <div>
-            <p class="eyebrow">// 04 — publicações</p>
-            <h2 class="section__title" id="posts-title">O que ando <span class="hl">postando</span></h2>
-            <p class="section__lead">Minhas últimas publicações no LinkedIn.</p>
-          </div>
-          <a class="btn btn--ghost btn--sm" href="https://www.linkedin.com/in/pdanilodev/recent-activity/all/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-linkedin"/></svg> Seguir no LinkedIn</a>
+    <section class="section" id="posts" aria-labelledby="posts-title">
+      <div class="container section__grid">
+        <header class="section__side">
+          <p class="section__num">05</p>
+          <h2 class="section__title" id="posts-title">Publicações</h2>
+          <p class="section__note">O que ando escrevendo no LinkedIn.</p>
+          <a class="link-arrow" href="https://www.linkedin.com/in/pdanilodev/recent-activity/all/" target="_blank" rel="noopener">Seguir no LinkedIn ↗</a>
         </header>
-        <ul class="feed" id="feed" aria-busy="true">
-          <li class="post post--skeleton" aria-hidden="true"></li>
-          <li class="post post--skeleton" aria-hidden="true"></li>
-          <li class="post post--skeleton" aria-hidden="true"></li>
-        </ul>
+        <div class="section__body">
+          <ul class="feed" id="feed" aria-busy="true">
+            <li class="post post--skeleton" aria-hidden="true"></li>
+            <li class="post post--skeleton" aria-hidden="true"></li>
+          </ul>
+        </div>
       </div>
     </section>
 
     <!-- Sobre -->
-    <section class="section about" id="sobre" aria-labelledby="about-title">
-      <div class="container about__grid">
-        <header class="section__head reveal">
-          <p class="eyebrow">// 05 — sobre</p>
-          <h2 class="section__title" id="about-title">Quem está por <span class="hl">trás do terminal</span></h2>
+    <section class="section" id="sobre" aria-labelledby="about-title">
+      <div class="container section__grid">
+        <header class="section__side">
+          <p class="section__num">06</p>
+          <h2 class="section__title" id="about-title">Sobre</h2>
         </header>
-
-        <div class="about__text reveal">
-          <p>Sou de <b>Paulista, Pernambuco</b>, e hoje trabalho como <b>DevOps Engineer Júnior na Central IT</b>. Meu dia a dia é OpenShift, servidores Ubuntu, monitoramento e um ambiente multi-cloud com Azure, AWS e GCP.</p>
-          <p>Comecei no suporte de infraestrutura num estágio na Prefeitura do Paulista e foi ali que entendi que gosto mesmo é do que fica <em>por baixo</em> das aplicações. Fora do trabalho, estudo <b>Ciência da Computação</b> e mantenho um <b>home lab</b> no Raspberry Pi com Kubernetes, Prometheus e Grafana.</p>
-          <p>Meu objetivo é crescer na interseção entre <b>DevOps e segurança da informação</b>, aprofundando em compliance de TI, PCI DSS e observabilidade.</p>
-        </div>
-
-        <aside class="term reveal" aria-label="Resumo em formato de configuração">
-          <div class="window__bar">
-            <span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="window__title">pablo.yaml</span>
+        <div class="section__body about">
+          <div class="about__text reveal">
+            <p class="about__lead">Gosto do que fica <em>por baixo</em> das aplicações: a plataforma, a rede, o pipeline e o alerta que dispara antes do usuário perceber.</p>
+            <p>Sou de Paulista, Pernambuco, e hoje trabalho como DevOps Engineer na Central IT, com OpenShift, servidores Ubuntu, monitoramento e um ambiente multi-cloud com Azure, AWS e GCP. Comecei no suporte de infraestrutura, num estágio na Prefeitura do Paulista, onde criei minha primeira pipeline de CI/CD.</p>
+            <p>Fora do trabalho, estudo Ciência da Computação, mantenho um home lab com Kubernetes, Prometheus e Grafana, e fui mentor da Space Tech, a primeira equipe pernambucana no Mundial da FTC. Meu próximo passo é a interseção entre DevOps e segurança: DevSecOps, compliance de TI e PCI DSS.</p>
           </div>
+          <aside class="term reveal" aria-label="Resumo em formato de configuração">
+            <div class="term__bar"><span class="term__dots" aria-hidden="true"><i></i><i></i><i></i></span><span>pablo.yaml</span></div>
 <pre class="term__body"><code><span class="k">apiVersion</span>: <span class="s">v1</span>
 <span class="k">kind</span>: <span class="s">Engineer</span>
 <span class="k">metadata</span>:
   <span class="k">name</span>: <span class="s">pablo-danilo</span>
   <span class="k">location</span>: <span class="s">paulista-pe</span>
 <span class="k">spec</span>:
-  <span class="k">role</span>: <span class="s">devops-engineer-jr</span>
+  <span class="k">role</span>: <span class="s">devops-engineer</span>
   <span class="k">company</span>: <span class="s">central-it</span>
   <span class="k">platform</span>: [<span class="s">openshift</span>, <span class="s">ubuntu</span>]
   <span class="k">clouds</span>: [<span class="s">azure</span>, <span class="s">aws</span>, <span class="s">gcp</span>]
-  <span class="k">focus</span>: [<span class="s">cloud</span>, <span class="s">containers</span>, <span class="s">secops</span>]
-  <span class="k">languages</span>:
-    <span class="k">pt-BR</span>: <span class="s">nativo</span>
-    <span class="k">en</span>: <span class="s">B2</span>
-  <span class="k">learning</span>: [<span class="s">grafana</span>, <span class="s">elastic</span>, <span class="s">pci-dss</span>]
+  <span class="k">learning</span>: [<span class="s">devsecops</span>, <span class="s">pci-dss</span>]
   <span class="k">openToConnect</span>: <span class="b">true</span></code></pre>
-        </aside>
+          </aside>
+        </div>
       </div>
     </section>
 
     <!-- Contato -->
-    <section class="section contact" id="contato" aria-labelledby="contact-title">
+    <section class="contact" id="contato" aria-labelledby="contact-title">
       <div class="container">
-        <div class="contact__panel reveal">
+        <p class="section__num section__num--light">07 — Contato</p>
+        <h2 class="contact__title" id="contact-title">Vamos construir<br />algo confiável<span class="hero__dot">.</span></h2>
+        <div class="contact__grid">
           <div class="contact__copy">
-            <p class="eyebrow eyebrow--light">// 06 — contato</p>
-            <h2 class="section__title" id="contact-title">Vamos construir <span class="hl hl--light">algo juntos?</span></h2>
-            <p class="contact__lead">Bora trocar ideia sobre <b>DevOps</b>, <b>OpenShift</b>, cloud e segurança — ou sobre uma oportunidade. Respondo rápido.</p>
-
+            <p class="contact__lead">Aberto a conversas sobre DevOps, OpenShift, cloud e segurança — e a novas oportunidades. Respondo rápido.</p>
             <div class="contact__email">
               <a href="mailto:pdanilodev@gmail.com" class="contact__mail">pdanilodev@gmail.com</a>
-              <button class="icon-btn icon-btn--light" type="button" id="copyEmail" aria-label="Copiar e-mail">
-                <svg class="ic"><use href="#i-copy"/></svg>
-              </button>
+              <button class="icon-btn icon-btn--light" type="button" id="copyEmail" aria-label="Copiar e-mail"><svg class="ic"><use href="#i-copy"/></svg></button>
               <span class="copied" id="copied" role="status" aria-live="polite"></span>
             </div>
-
             <ul class="socials">
-              <li><a href="https://www.linkedin.com/in/pdanilodev/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-linkedin"/></svg> LinkedIn <svg class="ic ic--xs"><use href="#i-external"/></svg></a></li>
-              <li><a href="https://github.com/pdanilodev" target="_blank" rel="noopener"><svg class="ic"><use href="#i-github"/></svg> GitHub <svg class="ic ic--xs"><use href="#i-external"/></svg></a></li>
-              <li><a href="assets/docs/Pablo-Danilo-DevOps-Engineer.pdf" download="Pablo-Danilo-DevOps-Engineer.pdf"><svg class="ic"><use href="#i-download"/></svg> Currículo (PDF)</a></li>
+              <li><a href="https://www.linkedin.com/in/pdanilodev/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+              <li><a href="https://github.com/pdanilodev" target="_blank" rel="noopener">GitHub ↗</a></li>
+              <li><a href="assets/docs/Pablo-Danilo-DevOps-Engineer.pdf" download="Pablo-Danilo-DevOps-Engineer.pdf">Currículo (PDF) ↓</a></li>
             </ul>
           </div>
-
           <form class="form" id="contactForm" novalidate>
-            <div class="field">
-              <label for="f-name">Nome</label>
-              <input id="f-name" name="name" type="text" autocomplete="name" required placeholder="Seu nome" />
-            </div>
-            <div class="field">
-              <label for="f-email">E-mail</label>
-              <input id="f-email" name="email" type="email" autocomplete="email" required placeholder="voce@empresa.com" />
-            </div>
-            <div class="field">
-              <label for="f-msg">Mensagem</label>
-              <textarea id="f-msg" name="message" rows="4" required placeholder="Conta um pouco sobre a ideia, a vaga ou o projeto"></textarea>
-            </div>
+            <div class="field"><label for="f-name">Nome</label><input id="f-name" name="name" type="text" autocomplete="name" required placeholder="Seu nome" /></div>
+            <div class="field"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" autocomplete="email" required placeholder="voce@empresa.com" /></div>
+            <div class="field"><label for="f-msg">Mensagem</label><textarea id="f-msg" name="message" rows="4" required placeholder="Conte um pouco sobre a ideia, a vaga ou o projeto"></textarea></div>
             <p class="form__error" id="formError" role="alert"></p>
-            <button class="btn btn--light" type="submit">Enviar mensagem <svg class="ic"><use href="#i-arrow"/></svg></button>
+            <button class="btn btn--accent" type="submit">Enviar mensagem <svg class="ic"><use href="#i-arrow"/></svg></button>
             <p class="form__note">Abre seu app de e-mail com a mensagem pronta.</p>
           </form>
         </div>
@@ -397,15 +365,12 @@
 
   <footer class="footer">
     <div class="container footer__inner">
-      <a class="logo" href="#inicio" aria-label="Voltar ao início">
-        <img src="assets/img/logo.svg" alt="" width="36" height="36" />
-        <span class="logo__text">pablo<span class="logo__dot">.</span>dev</span>
-      </a>
-      <p class="footer__meta">© <span id="year">2026</span> Pablo Danilo · HTML, CSS e JS puros · CI no GitHub Actions · deploy na Vercel</p>
-      <a class="footer__top" href="#inicio">voltar ao topo ↑</a>
+      <a class="logo" href="#inicio" aria-label="Voltar ao início"><img src="assets/img/logo.svg" alt="" width="24" height="24" /><span class="logo__text">pdanilo.com</span></a>
+      <p class="footer__meta">© <span id="year">2026</span> Pablo Danilo · HTML, CSS e JS · CI no GitHub Actions · deploy na Vercel</p>
+      <a class="footer__top" href="#inicio">Voltar ao topo ↑</a>
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=9fceba30" defer></script>
+  <script src="assets/js/main.js?v=139f864f" defer></script>
 </body>
 </html>
