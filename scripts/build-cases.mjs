@@ -72,9 +72,9 @@ ${sprite}
 
   <header class="header" id="header">
     <div class="header__inner">
-      <a class="logo" href="../index.html" aria-label="Pablo Danilo, voltar ao início">
-        <img src="../assets/img/logo.svg" alt="" width="28" height="28"/>
-        <span class="logo__text">Pablo Danilo</span>
+      <a class="brand" href="../index.html" aria-label="Pablo Danilo, voltar ao início">
+        <img class="brand__mark" src="../assets/img/logo.svg" alt="" width="32" height="32"/>
+        <span class="brand__text"><b>Pablo Danilo</b><small><i class="dot dot--live" aria-hidden="true"></i>DevOps Engineer</small></span>
       </a>
       <div class="header__actions">
         <button class="icon-btn" id="themeToggle" type="button" aria-label="Alternar tema claro/escuro">

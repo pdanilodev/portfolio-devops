@@ -226,6 +226,19 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
+  /* ---------- Menu mobile ---------- */
+  const menuBtn = $("#menuToggle");
+  const setMenu = (open) => {
+    header.classList.toggle("is-open", open);
+    menuBtn.setAttribute("aria-expanded", String(open));
+    menuBtn.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+  };
+  if (menuBtn) {
+    menuBtn.addEventListener("click", () => setMenu(!header.classList.contains("is-open")));
+    $$(".nav__link").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
+  }
+
   /* ---------- Nav: seção ativa ---------- */
   const links = $$(".nav__link");
   links.forEach((a) => { a.dataset.label = a.textContent.trim(); });
