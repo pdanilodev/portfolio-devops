@@ -250,6 +250,8 @@
     });
   };
   const sections = links.map((a) => document.getElementById(a.dataset.section)).filter(Boolean);
+  const heroSec = document.getElementById("inicio");
+  if (heroSec) sections.unshift(heroSec);
   const spy = new IntersectionObserver((entries) => {
     entries.forEach((e) => { if (e.isIntersecting) setActive(e.target.id); });
   }, { rootMargin: "-45% 0px -50% 0px" });
